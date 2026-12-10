@@ -1,0 +1,425 @@
+---
+title: "Does El Niño Shut Down California's Upwelling? It Depends on When and Where"
+description: "Using CUTI, BEUTI, and the Oceanic Niño Index to test how ENSO's effect on coastal upwelling changes with season and latitude along California."
+author: "Aaron Wang"
+date: 2026-12-09
+format:
+  html:
+    toc: true
+    code-fold: true
+    code-tools: true
+execute:
+  warning: false
+  message: false
+---
+
+# Background: 
+Every spring and summer, northwesterly winds blow southward along the California coast pushing the top layer of water and because of the Earth's rotation, this top layer of water is deflected to the right because of the Coriolis Effect through a process called Ekman Transport. As this happens, cold and nutrient rich waters rise from below replaces the displaced water. This process is called coastal upwelling and it carries the nutrients such as nitrate from the decomposition of organic matter fueling phytoplankton blooms and supporting the California Current food web. (Quan, 2021). 
+
+The El Niño Southern Oscillation (ENSO) is a coupled oceanic, atmospheric cycle in the tropical Pacific that that switches between warm phases(El Niño), neutral phases, and cool phases (La Niña) every 2 to 7 years. The two primary mechanisms that influences the California Current during ENSO are the thermocline depth anomalies that propagates from the tropical Pacific along the coast and shifts in atmospheric pressure systems that weaken equatorward winds while strengthening poleward winds (Jacox et al. (2015)). These impacts work together to suppress the upwelling of nutrients into the euphotic zone reducing primary productivity and disrupting the food web dynamic. 
+
+Because of this correlation between ENSO and upwelling we want to look at two upwelling indices and observe how they change and interact during the different phases of ENSO. Coastal Upwelling Transport Index (CUTI) measures the net vertical water transport and Biologically Effective Upwelling Transport Index (BEUTI) measures the net vertical nitrate transport. However at the same time, we also want to test if seasons and latitude affect the association between ENSO events and upwelling. 
+
+This is important to analyze due to recent news regarding a massive scale El Niño that has occurred in June in 2026 and is expected to peak during the winter and some parts of spring. Historically, strong El Niño events, including those in 1997–98, 2015–16, and 2023–24, have altered and marine ecosystem productivity along the California Current causing various consequences for marine populations and fisheries (Chavez et al., 2002; NOAA Fisheries, 2025). So understanding when and where upwelling is most sensitive to ENSO may allow us to anticipate the effects of this event. 
+
+
+# Question: 
+How does the relationship between ENSO and coastal upwelling, both the volume of water upwelled (CUTI) and the nitrate it carries (BEUTI), change across seasons and latitudes along the California coast (32–42°N)?
+
+# Causal Relationships:
+This directed acyclic graph illustrates the theorized causal relationships between ENSO anomalies, latitude, seasonality, and coastal upwelling.
+
+![Figure 1: CUTI is a mediator because when it experiences changes, it can influence the amount of nitrate transported along the water column therefore affecting BEUTI. Both CUTI and BEUTI serves as colliders. Latitude and seasons are covariates to account for spatial and temporal factors in coastal upwelling. Latitude can be as treated as an effect modifier by investigating the effects of ENSO based on geographical differences.](figures/DAG.png)
+
+
+# The Data:
+The data for CUTI and BEUTI were developed and calculated by Environmental Research Division of NOAA’s Southwest Fisheries Science Center, in collaboration with the UC Santa Cruz Ocean Modeling Group. To provide some context to the meaning behind these values, positive CUTI values indicate upward water transport (upwelling) while negative CUTI values indicate downward water transport (downwelling). On the other hand, positive BEUTI values indicate upward nitrate water transport and negative BEUTI values indicate downward nitrate water transport. When both values are 0, it suggests that there is no net vertical transport. 
+
+The data for the ENSO data was obtained from the National Oceanic and Atmospheric Administration (NOAA) Climate Prediction Center derived from the Extended Reconstructed Sea Surface Temperature version 6 (ERSSTv6). The Oceanic Niño Index represents a three month running average of sea surface temperature anomalies within the Niño 3.4 region of the equatorial Pacific Ocean. To help contextualize the meaning of the values, the table below explains what the anomaly index values represent:
+
+| ENSO phase | Description | ONI anomaly (°C) |
+|---|---|---|
+| El Niño | Warmer than average sea surface temperature | ≥ 0.5 |
+| Neutral | Sea surface temperature near the climatological average | −0.5 to 0.5 |
+| La Niña | Cooler than average sea surface temperature | ≤ −0.5 |
+
+
+## Data Collection and Cleaning
+Since all the data are in separate datasets, we need to combine them all together. We change the 3 month series estimates into seasons and filter the ONI index values into years between 1988 to 2026. 
+
+```{r}
+library(tidyverse)
+library(geosphere)
+set.seed(222)
+theme_set(theme_bw())
+
+url <- "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
+
+oni <- read_table(url, show_col_types = FALSE)
+cuti <- read_csv("project-data/CUTI_monthly.csv")
+beuti <- read_csv("project-data/BEUTI_monthly.csv")
+
+cuti <- cuti |> 
+    pivot_longer(col = -c(year, month),
+                names_to = 'latitude',
+                values_to = 'cuti'
+    ) 
+cuti <- cuti |> 
+    mutate(latitude = parse_number(latitude)) |> 
+    filter(between(latitude, 32, 42))
+
+beuti <- beuti |> 
+    pivot_longer(col = -c(year, month),
+                names_to = 'latitude',
+                values_to = 'beuti'
+    ) |> 
+    mutate(latitude = parse_number(latitude)) |> 
+    filter(between(latitude, 32, 42))
+
+upwelling <- left_join(cuti, beuti, by = c('year', 'month', 'latitude'))
+
+```
+
+```{r}
+month_renaming = c(
+    'DJF' = 1.00,
+    'JFM' = 2.00,
+    'FMA' = 3.00,
+    'MAM' = 4.00,
+    'AMJ' = 5.00,
+    'MJJ' = 6.00,
+    'JJA' = 7.00,
+    'JAS' = 8.00,
+    'ASO' = 9.00,
+    'SON' = 10.00,
+    'OND' = 11.00,
+    'NDJ' = 12.00
+)
+
+oni_filtered <- oni |> 
+    mutate(month = month_renaming[SEAS]) |> 
+    rename(
+        year = YR,
+        mean_sst = TOTAL,
+        enso_anomaly = ANOM
+    ) |> 
+    select(month, year, mean_sst, enso_anomaly) |> 
+    filter(between(year, 1988, 2026))
+
+```
+
+```{r}
+upwelling <- left_join(upwelling, oni_filtered, by = c('year', 'month'))
+season_by_month <- c(
+    "Winter", "Winter", "Spring",   # Jan, Feb, Mar
+    "Spring", "Spring", "Summer",   # Apr, May, Jun
+    "Summer", "Summer", "Fall",     # Jul, Aug, Sep
+    "Fall",   "Fall",   "Winter"    # Oct, Nov, Dec
+)
+
+upwelling <- upwelling |>
+    mutate(seasons = season_by_month[month]) |> 
+    mutate(lat_c = latitude - 32)
+
+```
+
+```{r}
+upwelling |> 
+    pivot_longer(c(cuti, beuti), names_to = "index") |>
+    ggplot(aes(enso_anomaly, value)) +
+    geom_point(alpha = 0.2) +
+    facet_wrap(~ index, scales = "free_y") +
+    labs(x = "ONI (°C)", y = "Monthly value")
+```
+
+Figure 2: Monthly BEUTI (left, mmol s⁻¹ m⁻¹) and CUTI (right, m² s⁻¹) vs. ONI for all latitudes from 32–42°N, 1988–2026. Each point is one month at one latitude. Neither index shows a strong linear relationship with ONI when all seasons and latitudes are pooled, but the highest upwelling values occur under neutral and La Niña conditions. During strong El Niño conditions (ONI > 1.5 °C), BEUTI stays mostly below 15.
+
+# Statistical Model:
+
+In this model, we expand it by adding the two interactive term latitude and season but this time, we analyze the effects of these factors on ENSO and upwelling from 32 degree N to 42 degree N year round (includes all four seasons). The models assume linear relationships within each season and latitude, independent errors, constant residual variance, and approximately normally distributed residuals for conventional statistical inference. However, because the data consist of monthly observations across multiple latitudes, temporal and spatial autocorrelation may violate the independence assumption.
+
+$$
+Y_1 = CUTI\\
+Y_2 = BEAUTI
+$$
+$$
+\begin{aligned}
+Y_i={}&\beta_0+\beta_1\text{ENSO}\\
+&+\beta_2\text{Spring}\\
+&+\beta_3\text{Summer}\\
+&+\beta_4\text{Winter}\\
+&+\beta_5\text{lat}_c\\
+&+\beta_6(\text{ENSO}\times\text{Spring})\\
+&+\beta_7(\text{ENSO}\times\text{Summer})\\
+&+\beta_8(\text{ENSO}\times\text{Winter})\\
+&+\beta_9(\text{ENSO}\times\text{lat}_c)\\
+&+\beta_{10}(\text{Spring}\times\text{lat}_c)\\
+&+\beta_{11}(\text{Summer}\times\text{lat}_c)\\
+&+\beta_{12}(\text{Winter}\times\text{lat}_c)\\
+&+\beta_{13}(\text{ENSO}\times\text{Spring}\times\text{lat}_c)\\
+&+\beta_{14}(\text{ENSO}\times\text{Summer}\times\text{lat}_c)\\
+&+\beta_{15}(\text{ENSO}\times\text{Winter}\times\text{lat}_c)\\
+&+\varepsilon_i\\
+\end{aligned}
+$$
+
+## Hypthosis Test:
+
+### CUTI
+Null Hypothesis: $H_0:\beta_1=\beta_6=\beta_7=\beta_8=\beta_9=\beta_{13}=\beta_{14}=\beta_{15}=0$ : After accounting for season and latitude, the ENSO anomaly has no association with CUTI.
+
+Alternative Hypothesis: $H_A:\text{At least one of these coefficients}\neq0$ : CUTI is associated with the ENSO anomaly in at least some seasons and latitudes. 
+
+
+### BEUTI 
+Null Hypothesis: $H_0:\beta_1=\beta_6=\beta_7=\beta_8=\beta_9=\beta_{13}=\beta_{14}=\beta_{15}=0$ : After accounting for season and latitude, the ENSO anomaly has no association with BEUTI.
+
+Alternative Hypothesis: $H_A:\text{At least one of these coefficients}\neq0$ : BEUTI is associated with the ENSO anomaly in at least some seasons and latitudes. 
+
+## Test 1: CUTI
+
+```{r}
+cuti_lm <- lm(cuti ~ enso_anomaly * seasons * lat_c, data = upwelling)
+summary(cuti_lm)
+
+```
+
+#### ENSO Slope Equation: 
+ENSO slope = (enso_anomaly + enso_anomaly:season) + (enso_anomaly:lat_c + enso_anomaly:season:lat_c) × lat_c
+
+| Season | 32°N | 37°N | 42°N |
+|---|---|---|---|
+| Fall | −0.021 | −0.005 | 0.011 |
+| Spring | −0.073 | −0.086 | −0.099 |
+| Summer | 0.015 | −0.027 | −0.070 |
+| Winter | −0.005 | −0.123 | −0.240 |
+
+ENSO's strongest effect on CUTI, the net vertical water transport, is during the winter seasons compared to BEUTI where the strongest effect of ENSO was seen in spring. At 42°N, winter CUTI falls by 0.24 m² s⁻¹ per °C of ONI and is statistically significant. The effects of ENSO on CUTI during fall, spring, and summer are much less compared to winter and are not statistically significant. 
+
+```{r}
+pred_grid_cuti <- expand_grid(
+  enso_anomaly = seq(min(upwelling$enso_anomaly, na.rm = TRUE),
+                     max(upwelling$enso_anomaly, na.rm = TRUE),
+                     length.out = 100),
+  latitude = c(32, 37, 42),
+  seasons  = c("Winter", "Spring", "Summer", "Fall")
+) |>
+  mutate(lat_c = latitude - 32)   # only needed if your model uses lat_c
+
+cuti_pred <- predict(
+    cuti_lm,
+    newdata = pred_grid_cuti,
+    interval = "confidence",
+    level = 0.95
+)
+
+pred_grid_cuti$cuti <- cuti_pred[, "fit"]
+pred_grid_cuti$lower <- cuti_pred[, "lwr"]
+pred_grid_cuti$upper <- cuti_pred[, "upr"]
+```
+
+```{r}
+upwelling |>
+    filter(latitude %in% c(32, 37, 42)) |>
+    ggplot(aes(x = enso_anomaly, y = cuti)) +
+    geom_point(alpha = 0.5) +
+    geom_ribbon(data = pred_grid_cuti, aes(ymin = lower, ymax = upper), fill = "firebrick", alpha = 0.2) +
+    geom_line(data = pred_grid_cuti, color = "firebrick", linewidth = 1) +
+    facet_grid(rows = vars(seasons), cols = vars(latitude))
+```
+
+Figure 3: The monthly CUTI values were plotted against the Oceanic Nino Index from 1988 to 2026 at three latitudes corresponding to San Diego (32°N), Monterey Bay (37°N), and near the Oregon border (42°N) and in all four seasons. Each point of the graph represents one month and the red line represents the fitted regression. In this graph we can detect a increase in variance of the data spread as we increase latitude. All the values follow the same trend at 32°N showing no net vertical water transport at all for all seasons until we move further north. Although specifically in the winter, there is a wider spread compared to all the other seasons. During the winter, the fitted regression steepens downward to the point where we even see that downwelling occuring during El Nino years. The effects of ENSO during spring and summer were minimal on CUTI while during the fall, there is a slight increase in CUTI as we moved towards El Nino years. The confidence intervals generally widen toward the extremes of ENSO anomalies, where fewer observations are available, indicating greater uncertainty in the estimated mean response.
+
+
+## Test 1: BEUTI
+```{r}
+beuti_lm <- lm(beuti ~ enso_anomaly * seasons * lat_c, data = upwelling)
+summary(beuti_lm)
+
+```
+
+| Season | 32°N | 37°N | 42°N |
+|---|---:|---:|---:|
+| Fall   | -0.200 | -0.222 | -0.244 |
+| Spring | -2.552 | -3.148 | -3.743 |
+| Summer | -0.650 | -0.654 | -0.658 |
+| Winter | -0.437 | -1.275 | -2.113 |
+
+At 32 degrees North, spring BEUTI falls by 2.55 mmol s⁻¹ m⁻¹ per °C of ONI which is a much stronger decline than fall and summer. The ENSO slope stays essentially constant with latitude in summer and fall. In spring it steepens by about 0.12 per degree North from -2.55 at 32 degrees North to -3.74 at 42 degrees North. However it's p-value is 0.29 which means the slope is not statistically significant. Only in winter does latitude significantly change ENSO's effect due to it having a p-value of 0.04. The slope steepens by 0.17 per degree north from -0.44 at 32 degree N to -2.11 at 42 degrees N. 
+From our slope calculations the drop in BEUTI during El Nino gets larger moving North. Overall El Nino reduces nitrate upwelling the most in spring at every latitude while in winter the reduction is more concentrated in Northern California. 
+
+```{r}
+pred_grid_beuti <- expand_grid(
+    enso_anomaly = seq(min(upwelling$enso_anomaly, na.rm = TRUE),
+                     max(upwelling$enso_anomaly, na.rm = TRUE),
+                     length.out = 100),
+    latitude = c(32, 37, 42),
+    seasons = c("Winter", "Spring", "Summer", "Fall")
+) |>
+  mutate(lat_c = latitude - 32)   # only needed if your model uses lat_c
+
+beuti_pred <- predict(
+    beuti_lm,
+    newdata = pred_grid_beuti,
+    interval = "confidence",
+    evel = 0.95
+)
+
+pred_grid_beuti$beuti <- beuti_pred[, "fit"]
+pred_grid_beuti$lower <- beuti_pred[, "lwr"]
+pred_grid_beuti$upper <- beuti_pred[, "upr"]
+```
+
+
+
+```{r}
+upwelling |>
+    filter(latitude %in% c(32, 37, 42)) |>
+    ggplot(aes(x = enso_anomaly, y = beuti)) +
+    geom_point(alpha = 0.5) +
+    geom_ribbon(data = pred_grid_beuti, aes(ymin = lower, ymax = upper), fill = "firebrick", alpha = 0.2) +
+    geom_line(data = pred_grid_beuti, color = "firebrick", linewidth = 1) +
+    facet_grid(rows = vars(seasons), cols = vars(latitude))
+
+```
+Figure 4: Nitrate upwelling depends strongly on latitude, as it moves further north, variation increases ranging from 20-40 mmol s⁻¹ m⁻¹ in the spring and summer. Notice that seasons have a stronger influence on BEUTI in Northern California (42°N). At 42°N, summer and spring bring about stronger upwelling indicated by more positive BEUTI values while winter promotes downwelling. In the spring, ENSO's influence on BEUTI is significantly greater than other seasons showcasing the La Nina increasing BEUTI values to El Nino decreasing them.The confidence intervals illustrate the uncertainty associated with the estimated regression relationships, particularly during stronger El Niño and La Niña conditions.
+
+## Hypothesis Test:
+```{r}
+# CUTI hypothesis test
+cuti_null <- lm(cuti ~ seasons * lat_c, data = upwelling)
+
+anova(cuti_null, cuti_lm)
+
+# BEUTI hypothesis test
+beuti_null <- lm(beuti ~ seasons * lat_c, data = upwelling)
+
+anova(beuti_null, beuti_lm)
+```
+
+By conducting a F-test, we can determine whether including ENSO anomalies and their interactions with season and latitude significantly will improve the regression model for CUTI. The test produced an F-statistic of 23.675 with 8 and 5,088 degrees of freedom and a p-value below $2.2\times10^{-16}$. Since the p-value is below the significance level of 0.05, we reject the null hypothesis and conclude that there is statistical evidence for a association between ENSO anomalies and physical coastal upwelling in some seasons and latitudes along the California coast.
+
+Similarly, a partial F-test was conducted to evaluate the relationship between ENSO anomalies and BEUTI. The test produced an F-statistic of 24.273 with 8 and 5,088 degrees of freedom and a p-value below $2.2\times10^{-16}$. Therefore, we reject the null hypothesis and conclude that there is statistical evidence of an association between ENSO anomalies and vertical nitrate transport in at least some seasons and latitudes along the California coast.
+
+# Second Statistical Model
+
+To further investigate the geographical differences in the relationship between ENSO and coastal upwelling, a second set of linear regression models was developed focusing on two representative locations in Southern California (33°N) and Northern California (39°N) during spring. Spring was selected because it corresponds to the onset of the primary upwelling season along much of the California coast.
+
+## Hypthosis Test:
+
+### CUTI
+Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$ : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.
+
+Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$ : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.
+
+### BEUTI 
+
+Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.
+
+Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.
+
+## Test 2:
+For our first linear regression model for BEUTI and CUTI, we want to look at one specific season and two seperate locations (latitudes). For this simplistic model, we chose locations in Northern and Southern California and in the spring because California's main upwelling season starts. 
+$$
+Y_i = \beta_0 + \beta_1\,\text{ENSO} + \beta_2\,\text{NorCal} + \beta_3\,(\text{ENSO} \times \text{NorCal}) + \varepsilon\\
+Y_1 = CUTI\\
+Y_2 = BEAUTI
+$$
+
+```{r}
+socal_lat  <- 33
+norcal_lat <- 39
+
+spring <- upwelling |>
+    filter(seasons == "Spring", latitude %in% c(socal_lat, norcal_lat)) |>
+    mutate(region = factor(if_else(latitude == socal_lat, "SoCal", "NorCal"),
+                         levels = c("SoCal", "NorCal"))) |>
+    drop_na(beuti, cuti, enso_anomaly)
+
+spring_yearly <- spring |>
+    group_by(year, region) |>
+    summarize(beuti = mean(beuti),
+            cuti = mean(cuti),
+            enso_anomaly = mean(enso_anomaly),
+            .groups = "drop")
+```
+
+### CUTI
+```{r}
+region_cuti <- lm(cuti ~ enso_anomaly * region, data = spring_yearly)
+summary(region_cuti)
+
+```
+The CUTI values follow a similar trend to BEUTI. In SoCal, spring CUTI is approximately averaged around 0.5 during ENSO neutral years that shows little change decreasing by 0.03 for every degree Celsius. In Norcal, during ENSO neutral years CUTI was 1.15 and decreases by a factor of -0.23 per degree Celsius. However the p-value for the interactive term and the slope does not fall below the significance level so we cannot reject the null hypothesis and conclude that there is not enough data to suggest that ENSO anomalies affect upwelling in California. 
+
+```{r}
+ggplot(spring_yearly, aes(x = enso_anomaly, y = cuti, color = region)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(x = "ONI (°C)", y = "Mean Spring CUTI", color = NULL)
+```
+In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years. 
+
+### BEUTI
+```{r}
+region_beuti <- lm(beuti ~ enso_anomaly * region, data = spring_yearly)
+summary(region_beuti)
+```
+In Southern California (33 N), BEUTI demonstrated no clear relationship with ENSO during the spring season since the p-value fail to fall below the significance 0.05. In Northern California, the BEUTI values was about 19.2 which is much higher than BEUTI in SoCal, furthermore, BEUTI declined by 7.2 per Celsius of ONI. With a p-value of 0.0017, the difference in slopes between NorCal and SoCal was significant indicating that El Niño supresses nitrate transport more strongly in NorCal compared to SoCal.
+
+```{r}
+ggplot(spring_yearly, aes(x = enso_anomaly, y = beuti, color = region)) +
+    geom_point() +
+    geom_smooth(method = "lm", se = TRUE) +
+    labs(x = "ONI (°C)", y = "Mean Spring BEUTI", color = NULL)
+
+``` 
+From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal
+
+
+## Hypothesis Test 
+```{r}
+region_cuti_null <- lm(
+  cuti ~ region,
+  data = spring_yearly
+)
+
+region_beuti_null <- lm(
+  beuti ~ region,
+  data = spring_yearly
+)
+
+anova(region_cuti_null, region_cuti)
+anova(region_beuti_null, region_beuti)
+```
+The partial F-test for CUTI produced an F-statistic of 6.1674 and a p-value of 0.0033. Since the p-value falls below the significance level of 0.05, we reject the null hypothesis and conclude that there is statistical evidence of an association between ENSO anomalies and physical coastal upwelling during spring in at least one of the two locations.
+
+The partial F-test for BEUTI produced an F-statistic of 12.74 and a p-value of 0.00001759. Since the p-value falls below the significance level of 0.05, we reject the null hypothesis and conclude that there is statistical evidence of an association between ENSO anomalies and vertical nitrate transport during spring in at least one of the two locations. 
+
+# Conclusions:
+From our analysis, the relationship between ENSO and coastal upwelling varies considerably across seasons and latitude. The partial F-tests from both statistical models provided significant evidence of an association between ENSO anomalies and CUTI and BEUTI independent from seasons and latitudes. In our statistical model with seasons and latitudes, the strongest estimated association between ENSO and BEUTI was during spring while the strongest association between ENSO and CUTI occurred during winter in Northern California. In Northern California (42°N), a 1°C increase in ONI was assoicated with a decrease in CUTI of 0.24 m² s⁻¹ during the winter and a decrease in BEUTI of 3.74 mmol s⁻¹ m⁻¹ in the spring. These values ultimately suggest that Northern California may be more sensitive to change during ENSO events. 
+
+For our second model we investigated at a smaller scale by focusing on the yearly spring averages in Northern and Southern California. Although ENSO demonstrated a statistically significant association with both upwelling indices, only BEUTI exhibited a statistically significant difference in ENSO slopes between the two regions. This suggests that the changes in the volume of upwelled water may not be the only contributing factor to the volume of nitrate transport associated with ENSO.
+
+## Limitations and future steps:
+Despite the statistically significant findings, several limitations associated with the data and statistical methods should be considered. The dataset contained repeated monthly observations across latitudes and these observations were collected close together in space and time which means they are more susceptible to spatial and temporal autocorrelation violating the independence assumption of linear regression. For example the consecutive ONI values are calculated using overlapping three month rolling averages which may cause coastal upwelling conditions to persist across the consecutive months. This may result in underestimated standard errors and narrow confidence intervals. However we account for this in our second model by aggregating monthly observations into yearly spring averages in order to reduce temporal autocorrelation. Another limitation was heteroscedasticity or the increase in the spread of variance of CUTI and BEUTI as we moved towards higher latitudes. This suggests a potential violation towards the assumption that all variance residuals are constant through the regressio model. 
+
+For future steps, incorporating lagged ONI values will allow researchers to investigate how coastal upwelling will respond to ENSO conditions from previous months. Other additions to the analysis such as wind stress, thermocline depth, and nutrient concentrations that are easy to detect such as nitrate, phosphate, and silicate would ultimately aid in expanding the model in order observe how ENSO influences coastal upwelling while other factors are in play. Improving our understanding of the relationship of these processes and how they affect our coastal oceans contribute to allow more efficient and accurate predictions in regards to productivity through ecosystem responses during ENSO events. T
+
+
+
+
+## Data Citations:
+* Chavez, F. P., Pennington, J. T., Castro, C. G., Ryan, J. P., Michisaki, R. P., Schlining, B., Walz, P., Buck, K. R., McFadyen, A., & Collins, C. A. (2002). Biological and chemical consequences of the 1997–1998 El Niño in central California waters. Progress in Oceanography, 54(1–4), 205–232. https://doi.org/10.1016/S0079-6611(02)00050-2
+
+* Jacox, M. G. (n.d.). Upwelling indices for the U.S. West Coast. Retrieved December 10, 2026, from https://mjacox.com/upwelling-indices/
+
+* Jacox, M. G., Fiechter, J., Moore, A. M., & Edwards, C. A. (2015). ENSO and the California Current coastal upwelling response. Journal of Geophysical Research: Oceans, 120(3), 1691–1702. https://doi.org/10.1002/2014JC010650
+
+* NOAA Climate Prediction Center. (n.d.). Cold & warm episodes by season (ERSSTv6): Oceanic Niño Index (ONI). National Weather Service. Retrieved December 10, 2026, from https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/index.php
+
+* NOAA Fisheries. (2024, March 11). California Current ecosystem shows resilience to strong El Niño. https://www.fisheries.noaa.gov/feature-story/california-current-ecosystem-shows-resilience-strong-el-nino
+
+* Quan, J. (2021, March 22). What is coastal upwelling and why is it important? Coastal and Marine Sciences Institute, University of California, Davis. https://marinescience.ucdavis.edu/blog/upwelling
+
+* Jacox, M. G., Edwards, C. A., Hazen, E. L., & Bograd, S. J. (2018). Coastal upwelling revisited: Ekman, Bakun, and improved upwelling indices for the U.S. West Coast. Journal of Geophysical Research: Oceans, 123(10), 7332–7350. https://doi.org/10.1029/2018JC014187 
