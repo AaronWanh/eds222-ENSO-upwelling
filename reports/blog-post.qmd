@@ -1,6 +1,5 @@
 ---
 title: "Analyzing Effects ENSO on Upwelling along California Coast in varying Seasons and Latitudes"
-description: "Using CUTI, BEUTI, and the Oceanic Niño Index to test how ENSO's effect on coastal upwelling changes with season and latitude along California."
 author: "Aaron Wang"
 date: 2026-12-09
 format:
@@ -29,7 +28,7 @@ How does the relationship between ENSO and coastal upwelling, both the volume of
 # Causal Relationships:
 This directed acyclic graph illustrates the theorized causal relationships between ENSO anomalies, latitude, seasonality, and coastal upwelling.
 
-![Figure 1: CUTI is a mediator because when it experiences changes, it can influence the amount of nitrate transported along the water column therefore affecting BEUTI. Both CUTI and BEUTI serves as colliders. Latitude and seasons are covariates to account for spatial and temporal factors in coastal upwelling. Latitude can be as treated as an effect modifier by investigating the effects of ENSO based on geographical differences.](figures/DAG.png)
+![Figure 1: CUTI is a mediator because when it experiences changes, it can influence the amount of nitrate transported along the water column therefore affecting BEUTI. Both CUTI and BEUTI serves as colliders. Latitude and seasons are covariates to account for spatial and temporal factors in coastal upwelling. Latitude can be as treated as an effect modifier by investigating the effects of ENSO based on geographical differences.](../figures/DAG.png)
 
 
 # The Data:
