@@ -1,0 +1,78 @@
+/* css styles */
+/*-- WEBSITE HEADER + FOOTER --*/
+/* These properties only apply to Distill sites and blogs  */
+
+/* Main body text */
+body {
+    font-family: Georgia, serif;
+    color: #24566B;
+    line-height: 1.7;
+}
+
+/* Blog title */
+.quarto-title h1.title {
+    font-family: Georgia, serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #147D92;
+    line-height: 1.15;
+}
+
+/* Section headings */
+h1, h2, h3, h4 {
+    font-family: Georgia, serif;
+    color: #405980;
+    font-weight: 600;
+}
+
+/* Section spacing */
+h2 {
+    font-size: 2rem;
+    margin-top: 2.5rem;
+    border-bottom: none;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+/* Blog description */
+.description {
+    font-size: 1.2rem;
+    color: #222222;
+    margin-top: 1.5rem;
+}
+
+/* Author and publication information */
+.quarto-title-meta {
+    border-top: 1px solid #dddddd;
+    border-bottom: 1px solid #dddddd;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+/* Table of contents */
+#TOC {
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+}
+
+/* Table of contents heading */
+#toc-title {
+    color: #405980;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Category tags */
+.quarto-category {
+    font-size: 0.7rem;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+}
+
+/* Figure captions */
+figcaption {
+    font-size: 0.9rem;
+    color: #666666;
+}
