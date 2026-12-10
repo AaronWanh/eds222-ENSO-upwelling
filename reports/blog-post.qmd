@@ -1,5 +1,5 @@
 ---
-title: "Does El Niño Shut Down California's Upwelling? It Depends on When and Where"
+title: "Analyzing Effects ENSO on Upwelling along California Coast in varying Seasons and Latitudes"
 description: "Using CUTI, BEUTI, and the Oceanic Niño Index to test how ENSO's effect on coastal upwelling changes with season and latitude along California."
 author: "Aaron Wang"
 date: 2026-12-09
