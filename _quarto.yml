@@ -6,4 +6,4 @@ project:
 
 format:
   html:
-    css: styles.css
+    css: style.css
