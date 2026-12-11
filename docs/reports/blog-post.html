@@ -240,91 +240,99 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geosphere)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">222</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>oni <span class="ot">&lt;-</span> <span class="fu">read_table</span>(url, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"project-data/CUTI_monthly.csv"</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>beuti <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"project-data/BEUTI_monthly.csv"</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> cuti <span class="sc">|&gt;</span> </span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">col =</span> <span class="sc">-</span><span class="fu">c</span>(year, month),</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>                <span class="at">names_to =</span> <span class="st">'latitude'</span>,</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>                <span class="at">values_to =</span> <span class="st">'cuti'</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    ) </span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> cuti <span class="sc">|&gt;</span> </span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">latitude =</span> <span class="fu">parse_number</span>(latitude)) <span class="sc">|&gt;</span> </span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(latitude, <span class="dv">32</span>, <span class="dv">42</span>))</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>beuti <span class="ot">&lt;-</span> beuti <span class="sc">|&gt;</span> </span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">col =</span> <span class="sc">-</span><span class="fu">c</span>(year, month),</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>                <span class="at">names_to =</span> <span class="st">'latitude'</span>,</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>                <span class="at">values_to =</span> <span class="st">'beuti'</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">latitude =</span> <span class="fu">parse_number</span>(latitude)) <span class="sc">|&gt;</span> </span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(latitude, <span class="dv">32</span>, <span class="dv">42</span>))</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> <span class="fu">left_join</span>(cuti, beuti, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'month'</span>, <span class="st">'latitude'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load packages </span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geosphere)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">222</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># load data</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>oni <span class="ot">&lt;-</span> <span class="fu">read_table</span>(url, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"project-data/CUTI_monthly.csv"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>beuti <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"project-data/BEUTI_monthly.csv"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># filter datasets to combine them all together</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> cuti <span class="sc">|&gt;</span> </span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">col =</span> <span class="sc">-</span><span class="fu">c</span>(year, month),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>                <span class="at">names_to =</span> <span class="st">'latitude'</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>                <span class="at">values_to =</span> <span class="st">'cuti'</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    ) </span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> cuti <span class="sc">|&gt;</span> </span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">latitude =</span> <span class="fu">parse_number</span>(latitude)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(latitude, <span class="dv">32</span>, <span class="dv">42</span>))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>beuti <span class="ot">&lt;-</span> beuti <span class="sc">|&gt;</span> </span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">col =</span> <span class="sc">-</span><span class="fu">c</span>(year, month),</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>                <span class="at">names_to =</span> <span class="st">'latitude'</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>                <span class="at">values_to =</span> <span class="st">'beuti'</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">latitude =</span> <span class="fu">parse_number</span>(latitude)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(latitude, <span class="dv">32</span>, <span class="dv">42</span>))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> <span class="fu">left_join</span>(cuti, beuti, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'month'</span>, <span class="st">'latitude'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>month_renaming <span class="ot">=</span> <span class="fu">c</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DJF'</span> <span class="ot">=</span> <span class="fl">1.00</span>,</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JFM'</span> <span class="ot">=</span> <span class="fl">2.00</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'FMA'</span> <span class="ot">=</span> <span class="fl">3.00</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAM'</span> <span class="ot">=</span> <span class="fl">4.00</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'AMJ'</span> <span class="ot">=</span> <span class="fl">5.00</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MJJ'</span> <span class="ot">=</span> <span class="fl">6.00</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JJA'</span> <span class="ot">=</span> <span class="fl">7.00</span>,</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JAS'</span> <span class="ot">=</span> <span class="fl">8.00</span>,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ASO'</span> <span class="ot">=</span> <span class="fl">9.00</span>,</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'SON'</span> <span class="ot">=</span> <span class="fl">10.00</span>,</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'OND'</span> <span class="ot">=</span> <span class="fl">11.00</span>,</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'NDJ'</span> <span class="ot">=</span> <span class="fl">12.00</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>oni_filtered <span class="ot">&lt;-</span> oni <span class="sc">|&gt;</span> </span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">month =</span> month_renaming[SEAS]) <span class="sc">|&gt;</span> </span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="at">year =</span> YR,</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        <span class="at">mean_sst =</span> TOTAL,</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="at">enso_anomaly =</span> ANOM</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(month, year, mean_sst, enso_anomaly) <span class="sc">|&gt;</span> </span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(year, <span class="dv">1988</span>, <span class="dv">2026</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># dictionary list for months</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>month_renaming <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DJF'</span> <span class="ot">=</span> <span class="fl">1.00</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JFM'</span> <span class="ot">=</span> <span class="fl">2.00</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'FMA'</span> <span class="ot">=</span> <span class="fl">3.00</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAM'</span> <span class="ot">=</span> <span class="fl">4.00</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'AMJ'</span> <span class="ot">=</span> <span class="fl">5.00</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MJJ'</span> <span class="ot">=</span> <span class="fl">6.00</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JJA'</span> <span class="ot">=</span> <span class="fl">7.00</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JAS'</span> <span class="ot">=</span> <span class="fl">8.00</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ASO'</span> <span class="ot">=</span> <span class="fl">9.00</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'SON'</span> <span class="ot">=</span> <span class="fl">10.00</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'OND'</span> <span class="ot">=</span> <span class="fl">11.00</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'NDJ'</span> <span class="ot">=</span> <span class="fl">12.00</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># convert three month rolling averages into one month and filter between 1988 and 2026</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>oni_filtered <span class="ot">&lt;-</span> oni <span class="sc">|&gt;</span> </span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">month =</span> month_renaming[SEAS]) <span class="sc">|&gt;</span> </span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="at">year =</span> YR,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="at">mean_sst =</span> TOTAL,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="at">enso_anomaly =</span> ANOM</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(month, year, mean_sst, enso_anomaly) <span class="sc">|&gt;</span> </span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(year, <span class="dv">1988</span>, <span class="dv">2026</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> <span class="fu">left_join</span>(upwelling, oni_filtered, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'month'</span>))</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>season_by_month <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Winter"</span>, <span class="st">"Winter"</span>, <span class="st">"Spring"</span>,   <span class="co"># Jan, Feb, Mar</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Spring"</span>, <span class="st">"Spring"</span>, <span class="st">"Summer"</span>,   <span class="co"># Apr, May, Jun</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Summer"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>,     <span class="co"># Jul, Aug, Sep</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Fall"</span>,   <span class="st">"Fall"</span>,   <span class="st">"Winter"</span>    <span class="co"># Oct, Nov, Dec</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">seasons =</span> season_by_month[month]) <span class="sc">|&gt;</span> </span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">lat_c =</span> latitude <span class="sc">-</span> <span class="dv">32</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># convert months into seasons</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> <span class="fu">left_join</span>(upwelling, oni_filtered, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'month'</span>))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>season_by_month <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Winter"</span>, <span class="st">"Winter"</span>, <span class="st">"Spring"</span>,   <span class="co"># Jan, Feb, Mar</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Spring"</span>, <span class="st">"Spring"</span>, <span class="st">"Summer"</span>,   <span class="co"># Apr, May, Jun</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Summer"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>,     <span class="co"># Jul, Aug, Sep</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Fall"</span>,   <span class="st">"Fall"</span>,   <span class="st">"Winter"</span>    <span class="co"># Oct, Nov, Dec</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># offset California's latitude range to 0 to 10°N</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">seasons =</span> season_by_month[month]) <span class="sc">|&gt;</span> </span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">lat_c =</span> latitude <span class="sc">-</span> <span class="dv">32</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>upwelling <span class="sc">|&gt;</span> </span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="fu">c</span>(cuti, beuti), <span class="at">names_to =</span> <span class="st">"index"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(enso_anomaly, value)) <span class="sc">+</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> index, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Monthly value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># visualize the BEUTI and CUTI values based on ENSO anomaly values  </span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>upwelling <span class="sc">|&gt;</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="fu">c</span>(cuti, beuti), <span class="at">names_to =</span> <span class="st">"index"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(enso_anomaly, value)) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> index, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Monthly value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -349,31 +357,35 @@ Y_2 = BEAUTI
 <h2 class="anchored" data-anchor-id="hypthosis-test">Hypthosis Test:</h2>
 <section id="test-1-cuti" class="level4">
 <h4 class="anchored" data-anchor-id="test-1-cuti">Test 1: CUTI</h4>
-<p>Null Hypothesis (<span class="math inline">\(H_0\)</span>): <span class="math inline">\(H_0:\beta_1=\beta_3=0\)</span> : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.</p>
-<p>Alternative Hypothesis (<span class="math inline">\(H_A\)</span>): <span class="math inline">\(H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0\)</span> : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.</p>
+<p>Null Hypothesis: <span class="math inline">\(H_0:\beta_1=\beta_3=0\)</span> : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.</p>
+<p>Alternative Hypothesis: <span class="math inline">\(H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0\)</span> : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.</p>
 </section>
 <section id="test-1-beuti" class="level4">
 <h4 class="anchored" data-anchor-id="test-1-beuti">Test 1: BEUTI</h4>
-<p>Null Hypothesis (<span class="math inline">\(H_0\)</span>): <span class="math inline">\(H_0:\beta_1=\beta_3=0\)</span>. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.</p>
-<p>Alternative Hypothesis (<span class="math inline">\(H_A\)</span>): <span class="math inline">\(H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0\)</span>. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.</p>
+<p>Null Hypothesis: <span class="math inline">\(H_0:\beta_1=\beta_3=0\)</span>. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.</p>
+<p>Alternative Hypothesis: <span class="math inline">\(H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0\)</span>. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>socal_lat  <span class="ot">&lt;-</span> <span class="dv">33</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>norcal_lat <span class="ot">&lt;-</span> <span class="dv">39</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>spring <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(seasons <span class="sc">==</span> <span class="st">"Spring"</span>, latitude <span class="sc">%in%</span> <span class="fu">c</span>(socal_lat, norcal_lat)) <span class="sc">|&gt;</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">region =</span> <span class="fu">factor</span>(<span class="fu">if_else</span>(latitude <span class="sc">==</span> socal_lat, <span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">drop_na</span>(beuti, cuti, enso_anomaly)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring <span class="sc">|&gt;</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(year, region) <span class="sc">|&gt;</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">beuti =</span> <span class="fu">mean</span>(beuti),</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">cuti =</span> <span class="fu">mean</span>(cuti),</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">enso_anomaly =</span> <span class="fu">mean</span>(enso_anomaly),</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># latitudes for Southern and Northern California</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>socal_lat  <span class="ot">&lt;-</span> <span class="dv">33</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>norcal_lat <span class="ot">&lt;-</span> <span class="dv">39</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># filter dataset to only spring seasons and set region to SoCal and NorCal</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>spring <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(seasons <span class="sc">==</span> <span class="st">"Spring"</span>, latitude <span class="sc">%in%</span> <span class="fu">c</span>(socal_lat, norcal_lat)) <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">region =</span> <span class="fu">factor</span>(<span class="fu">if_else</span>(latitude <span class="sc">==</span> socal_lat, <span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">drop_na</span>(beuti, cuti, enso_anomaly)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate annual spring averages in both NorCal and SoCal</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring <span class="sc">|&gt;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(year, region) <span class="sc">|&gt;</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">beuti =</span> <span class="fu">mean</span>(beuti),</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">cuti =</span> <span class="fu">mean</span>(cuti),</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">enso_anomaly =</span> <span class="fu">mean</span>(enso_anomaly),</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -382,8 +394,9 @@ Y_2 = BEAUTI
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>region_cuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(cuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_cuti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># linear regression model for CUTI</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>region_cuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(cuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_cuti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -412,10 +425,11 @@ F-statistic: 50.18 on 3 and 74 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> cuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring CUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># visualize the relationship between ENSO and mean CUTI during spring season in NorCal and SoCal</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> cuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span>       <span class="co"># add 95% confidence interval for both lines</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring CUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -425,15 +439,16 @@ F-statistic: 50.18 on 3 and 74 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </div>
-<p>Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years.</p>
+<p>Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years. The wider confidence interval on the Northern California line compared to Southernn California indicates greater uncertainty in the estimated relationship between ENSO and physical coastal upwelling.</p>
 </section>
 <section id="regression-model-beuti" class="level3">
 <h3 class="anchored" data-anchor-id="regression-model-beuti">Regression Model: BEUTI</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>region_beuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(beuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_beuti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># linear regression model for BEUTI</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>region_beuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(beuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_beuti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -462,10 +477,11 @@ F-statistic: 82.74 on 3 and 74 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> beuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring BEUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># visualize the relationship between ENSO and mean BEUTI during spring season in NorCal and SoCal</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> beuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span>    <span class="co"># add 95% confidence interval for each line</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring BEUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -475,7 +491,7 @@ F-statistic: 82.74 on 3 and 74 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </div>
-<p>Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal.</p>
+<p>Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal. The wider confidence interval on the Northern California line reflects greater uncertainty in the estimated mean BEUTI values while the narrower confidence interval in Southern California shows more precise estimates of nutrient transport across different ENSO conditions.</p>
 </section>
 </section>
 <section id="residual-autocorrelation" class="level2">
@@ -483,33 +499,36 @@ F-statistic: 82.74 on 3 and 74 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring_yearly <span class="sc">|&gt;</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="fu">residuals</span>(region_cuti),</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="fu">residuals</span>(region_beuti)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">cols =</span> <span class="fu">c</span>(cuti_residuals, beuti_residuals),</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">names_to =</span> <span class="st">"index"</span>,</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">values_to =</span> <span class="st">"residual"</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">index =</span> <span class="fu">recode</span>(</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>        index,</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="st">"CUTI"</span>,</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="st">"BEUTI"</span></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">|&gt;</span></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> residual)) <span class="sc">+</span></span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(index, region),</span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>               <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Temporal Distribution of Upwelling Residuals"</span>,</span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Year"</span>,</span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Residual"</span></span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># extract residuals from regression models </span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring_yearly <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="fu">residuals</span>(region_cuti),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="fu">residuals</span>(region_beuti)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co"># reshape dataset </span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">cols =</span> <span class="fu">c</span>(cuti_residuals, beuti_residuals),</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">names_to =</span> <span class="st">"index"</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">values_to =</span> <span class="st">"residual"</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">index =</span> <span class="fu">recode</span>(     <span class="co"># rename indices </span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>        index,</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="st">"CUTI"</span>,</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="st">"BEUTI"</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">|&gt;</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> residual)) <span class="sc">+</span>       <span class="co"># visualize residuals over time to identify temporal autocorrelation</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(index, region),</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>               <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Temporal Distribution of Upwelling Residuals"</span>,</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Residual"</span></span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -523,27 +542,28 @@ F-statistic: 82.74 on 3 and 74 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(region, year) <span class="sc">|&gt;</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(region) <span class="sc">|&gt;</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_cuti =</span> <span class="fu">lag</span>(cuti_residuals),</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_beuti =</span> <span class="fu">lag</span>(beuti_residuals),</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_year =</span> <span class="fu">lag</span>(year)</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">-</span> previous_year <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>            cuti_residuals, previous_cuti,</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>        ),</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>            beuti_residuals, previous_beuti,</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>        ),</span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>        <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate one year lag for temporal autocorrelation </span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(region, year) <span class="sc">|&gt;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(region) <span class="sc">|&gt;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(                 <span class="co"># obtain residuals and the year from previous observation</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_cuti =</span> <span class="fu">lag</span>(cuti_residuals),</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_beuti =</span> <span class="fu">lag</span>(beuti_residuals),</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_year =</span> <span class="fu">lag</span>(year)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">-</span> previous_year <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span>     <span class="co"># keep only observations that are exactly one year apart </span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(              <span class="co"># calculate correlations between current and previous residuals</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>            cuti_residuals, previous_cuti,</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>            beuti_residuals, previous_beuti,</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>        <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -577,17 +597,13 @@ F-statistic: 82.74 on 3 and 74 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>region_cuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  cuti <span class="sc">~</span> region,</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> spring_yearly</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># simplified regression model </span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>region_cuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(cuti <span class="sc">~</span> region, <span class="at">data =</span> spring_yearly)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>region_beuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(beuti <span class="sc">~</span> region, <span class="at">data =</span> spring_yearly)</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>region_beuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  beuti <span class="sc">~</span> region,</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> spring_yearly</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_cuti_null, region_cuti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># perform F-test to determine if ENSO and region by themselves improves model fit</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_cuti_null, region_cuti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Variance Table
@@ -1150,276 +1166,292 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <span id="cb18-49"><a href="#cb18-49" aria-hidden="true" tabindex="-1"></a>Since all the data are in separate datasets, we need to combine them all together. We change the 3 month series estimates into seasons and filter the ONI index values into years between 1988 to 2026. </span>
 <span id="cb18-50"><a href="#cb18-50" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-53"><a href="#cb18-53" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-54"><a href="#cb18-54" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb18-55"><a href="#cb18-55" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geosphere)</span>
-<span id="cb18-56"><a href="#cb18-56" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">222</span>)</span>
-<span id="cb18-57"><a href="#cb18-57" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span>
-<span id="cb18-58"><a href="#cb18-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-59"><a href="#cb18-59" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"</span></span>
-<span id="cb18-60"><a href="#cb18-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-61"><a href="#cb18-61" aria-hidden="true" tabindex="-1"></a>oni <span class="ot">&lt;-</span> <span class="fu">read_table</span>(url, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb18-62"><a href="#cb18-62" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"project-data/CUTI_monthly.csv"</span>)</span>
-<span id="cb18-63"><a href="#cb18-63" aria-hidden="true" tabindex="-1"></a>beuti <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"project-data/BEUTI_monthly.csv"</span>)</span>
-<span id="cb18-64"><a href="#cb18-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-65"><a href="#cb18-65" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> cuti <span class="sc">|&gt;</span> </span>
-<span id="cb18-66"><a href="#cb18-66" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">col =</span> <span class="sc">-</span><span class="fu">c</span>(year, month),</span>
-<span id="cb18-67"><a href="#cb18-67" aria-hidden="true" tabindex="-1"></a>                <span class="at">names_to =</span> <span class="st">'latitude'</span>,</span>
-<span id="cb18-68"><a href="#cb18-68" aria-hidden="true" tabindex="-1"></a>                <span class="at">values_to =</span> <span class="st">'cuti'</span></span>
-<span id="cb18-69"><a href="#cb18-69" aria-hidden="true" tabindex="-1"></a>    ) </span>
-<span id="cb18-70"><a href="#cb18-70" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> cuti <span class="sc">|&gt;</span> </span>
-<span id="cb18-71"><a href="#cb18-71" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">latitude =</span> <span class="fu">parse_number</span>(latitude)) <span class="sc">|&gt;</span> </span>
-<span id="cb18-72"><a href="#cb18-72" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(latitude, <span class="dv">32</span>, <span class="dv">42</span>))</span>
-<span id="cb18-73"><a href="#cb18-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-74"><a href="#cb18-74" aria-hidden="true" tabindex="-1"></a>beuti <span class="ot">&lt;-</span> beuti <span class="sc">|&gt;</span> </span>
-<span id="cb18-75"><a href="#cb18-75" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">col =</span> <span class="sc">-</span><span class="fu">c</span>(year, month),</span>
-<span id="cb18-76"><a href="#cb18-76" aria-hidden="true" tabindex="-1"></a>                <span class="at">names_to =</span> <span class="st">'latitude'</span>,</span>
-<span id="cb18-77"><a href="#cb18-77" aria-hidden="true" tabindex="-1"></a>                <span class="at">values_to =</span> <span class="st">'beuti'</span></span>
-<span id="cb18-78"><a href="#cb18-78" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
-<span id="cb18-79"><a href="#cb18-79" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">latitude =</span> <span class="fu">parse_number</span>(latitude)) <span class="sc">|&gt;</span> </span>
-<span id="cb18-80"><a href="#cb18-80" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(latitude, <span class="dv">32</span>, <span class="dv">42</span>))</span>
-<span id="cb18-81"><a href="#cb18-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-82"><a href="#cb18-82" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> <span class="fu">left_join</span>(cuti, beuti, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'month'</span>, <span class="st">'latitude'</span>))</span>
-<span id="cb18-83"><a href="#cb18-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-84"><a href="#cb18-84" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-85"><a href="#cb18-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-88"><a href="#cb18-88" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-89"><a href="#cb18-89" aria-hidden="true" tabindex="-1"></a>month_renaming <span class="ot">=</span> <span class="fu">c</span>(</span>
-<span id="cb18-90"><a href="#cb18-90" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DJF'</span> <span class="ot">=</span> <span class="fl">1.00</span>,</span>
-<span id="cb18-91"><a href="#cb18-91" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JFM'</span> <span class="ot">=</span> <span class="fl">2.00</span>,</span>
-<span id="cb18-92"><a href="#cb18-92" aria-hidden="true" tabindex="-1"></a>    <span class="st">'FMA'</span> <span class="ot">=</span> <span class="fl">3.00</span>,</span>
-<span id="cb18-93"><a href="#cb18-93" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAM'</span> <span class="ot">=</span> <span class="fl">4.00</span>,</span>
-<span id="cb18-94"><a href="#cb18-94" aria-hidden="true" tabindex="-1"></a>    <span class="st">'AMJ'</span> <span class="ot">=</span> <span class="fl">5.00</span>,</span>
-<span id="cb18-95"><a href="#cb18-95" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MJJ'</span> <span class="ot">=</span> <span class="fl">6.00</span>,</span>
-<span id="cb18-96"><a href="#cb18-96" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JJA'</span> <span class="ot">=</span> <span class="fl">7.00</span>,</span>
-<span id="cb18-97"><a href="#cb18-97" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JAS'</span> <span class="ot">=</span> <span class="fl">8.00</span>,</span>
-<span id="cb18-98"><a href="#cb18-98" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ASO'</span> <span class="ot">=</span> <span class="fl">9.00</span>,</span>
-<span id="cb18-99"><a href="#cb18-99" aria-hidden="true" tabindex="-1"></a>    <span class="st">'SON'</span> <span class="ot">=</span> <span class="fl">10.00</span>,</span>
-<span id="cb18-100"><a href="#cb18-100" aria-hidden="true" tabindex="-1"></a>    <span class="st">'OND'</span> <span class="ot">=</span> <span class="fl">11.00</span>,</span>
-<span id="cb18-101"><a href="#cb18-101" aria-hidden="true" tabindex="-1"></a>    <span class="st">'NDJ'</span> <span class="ot">=</span> <span class="fl">12.00</span></span>
-<span id="cb18-102"><a href="#cb18-102" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb18-103"><a href="#cb18-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-104"><a href="#cb18-104" aria-hidden="true" tabindex="-1"></a>oni_filtered <span class="ot">&lt;-</span> oni <span class="sc">|&gt;</span> </span>
-<span id="cb18-105"><a href="#cb18-105" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">month =</span> month_renaming[SEAS]) <span class="sc">|&gt;</span> </span>
-<span id="cb18-106"><a href="#cb18-106" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(</span>
-<span id="cb18-107"><a href="#cb18-107" aria-hidden="true" tabindex="-1"></a>        <span class="at">year =</span> YR,</span>
-<span id="cb18-108"><a href="#cb18-108" aria-hidden="true" tabindex="-1"></a>        <span class="at">mean_sst =</span> TOTAL,</span>
-<span id="cb18-109"><a href="#cb18-109" aria-hidden="true" tabindex="-1"></a>        <span class="at">enso_anomaly =</span> ANOM</span>
-<span id="cb18-110"><a href="#cb18-110" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
-<span id="cb18-111"><a href="#cb18-111" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(month, year, mean_sst, enso_anomaly) <span class="sc">|&gt;</span> </span>
-<span id="cb18-112"><a href="#cb18-112" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(year, <span class="dv">1988</span>, <span class="dv">2026</span>))</span>
-<span id="cb18-113"><a href="#cb18-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-114"><a href="#cb18-114" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-115"><a href="#cb18-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-118"><a href="#cb18-118" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-119"><a href="#cb18-119" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> <span class="fu">left_join</span>(upwelling, oni_filtered, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'month'</span>))</span>
-<span id="cb18-120"><a href="#cb18-120" aria-hidden="true" tabindex="-1"></a>season_by_month <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb18-121"><a href="#cb18-121" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Winter"</span>, <span class="st">"Winter"</span>, <span class="st">"Spring"</span>,   <span class="co"># Jan, Feb, Mar</span></span>
-<span id="cb18-122"><a href="#cb18-122" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Spring"</span>, <span class="st">"Spring"</span>, <span class="st">"Summer"</span>,   <span class="co"># Apr, May, Jun</span></span>
-<span id="cb18-123"><a href="#cb18-123" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Summer"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>,     <span class="co"># Jul, Aug, Sep</span></span>
-<span id="cb18-124"><a href="#cb18-124" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Fall"</span>,   <span class="st">"Fall"</span>,   <span class="st">"Winter"</span>    <span class="co"># Oct, Nov, Dec</span></span>
-<span id="cb18-125"><a href="#cb18-125" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb18-126"><a href="#cb18-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-127"><a href="#cb18-127" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
-<span id="cb18-128"><a href="#cb18-128" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">seasons =</span> season_by_month[month]) <span class="sc">|&gt;</span> </span>
-<span id="cb18-129"><a href="#cb18-129" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">lat_c =</span> latitude <span class="sc">-</span> <span class="dv">32</span>)</span>
-<span id="cb18-130"><a href="#cb18-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-131"><a href="#cb18-131" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-54"><a href="#cb18-54" aria-hidden="true" tabindex="-1"></a><span class="co"># load packages </span></span>
+<span id="cb18-55"><a href="#cb18-55" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb18-56"><a href="#cb18-56" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geosphere)</span>
+<span id="cb18-57"><a href="#cb18-57" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">222</span>)</span>
+<span id="cb18-58"><a href="#cb18-58" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span>
+<span id="cb18-59"><a href="#cb18-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-60"><a href="#cb18-60" aria-hidden="true" tabindex="-1"></a><span class="co"># load data</span></span>
+<span id="cb18-61"><a href="#cb18-61" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"</span></span>
+<span id="cb18-62"><a href="#cb18-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-63"><a href="#cb18-63" aria-hidden="true" tabindex="-1"></a>oni <span class="ot">&lt;-</span> <span class="fu">read_table</span>(url, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-64"><a href="#cb18-64" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"project-data/CUTI_monthly.csv"</span>)</span>
+<span id="cb18-65"><a href="#cb18-65" aria-hidden="true" tabindex="-1"></a>beuti <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"project-data/BEUTI_monthly.csv"</span>)</span>
+<span id="cb18-66"><a href="#cb18-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-67"><a href="#cb18-67" aria-hidden="true" tabindex="-1"></a><span class="co"># filter datasets to combine them all together</span></span>
+<span id="cb18-68"><a href="#cb18-68" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> cuti <span class="sc">|&gt;</span> </span>
+<span id="cb18-69"><a href="#cb18-69" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">col =</span> <span class="sc">-</span><span class="fu">c</span>(year, month),</span>
+<span id="cb18-70"><a href="#cb18-70" aria-hidden="true" tabindex="-1"></a>                <span class="at">names_to =</span> <span class="st">'latitude'</span>,</span>
+<span id="cb18-71"><a href="#cb18-71" aria-hidden="true" tabindex="-1"></a>                <span class="at">values_to =</span> <span class="st">'cuti'</span></span>
+<span id="cb18-72"><a href="#cb18-72" aria-hidden="true" tabindex="-1"></a>    ) </span>
+<span id="cb18-73"><a href="#cb18-73" aria-hidden="true" tabindex="-1"></a>cuti <span class="ot">&lt;-</span> cuti <span class="sc">|&gt;</span> </span>
+<span id="cb18-74"><a href="#cb18-74" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">latitude =</span> <span class="fu">parse_number</span>(latitude)) <span class="sc">|&gt;</span> </span>
+<span id="cb18-75"><a href="#cb18-75" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(latitude, <span class="dv">32</span>, <span class="dv">42</span>))</span>
+<span id="cb18-76"><a href="#cb18-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-77"><a href="#cb18-77" aria-hidden="true" tabindex="-1"></a>beuti <span class="ot">&lt;-</span> beuti <span class="sc">|&gt;</span> </span>
+<span id="cb18-78"><a href="#cb18-78" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">col =</span> <span class="sc">-</span><span class="fu">c</span>(year, month),</span>
+<span id="cb18-79"><a href="#cb18-79" aria-hidden="true" tabindex="-1"></a>                <span class="at">names_to =</span> <span class="st">'latitude'</span>,</span>
+<span id="cb18-80"><a href="#cb18-80" aria-hidden="true" tabindex="-1"></a>                <span class="at">values_to =</span> <span class="st">'beuti'</span></span>
+<span id="cb18-81"><a href="#cb18-81" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb18-82"><a href="#cb18-82" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">latitude =</span> <span class="fu">parse_number</span>(latitude)) <span class="sc">|&gt;</span> </span>
+<span id="cb18-83"><a href="#cb18-83" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(latitude, <span class="dv">32</span>, <span class="dv">42</span>))</span>
+<span id="cb18-84"><a href="#cb18-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-85"><a href="#cb18-85" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> <span class="fu">left_join</span>(cuti, beuti, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'month'</span>, <span class="st">'latitude'</span>))</span>
+<span id="cb18-86"><a href="#cb18-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-87"><a href="#cb18-87" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-88"><a href="#cb18-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-91"><a href="#cb18-91" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-92"><a href="#cb18-92" aria-hidden="true" tabindex="-1"></a><span class="co"># dictionary list for months</span></span>
+<span id="cb18-93"><a href="#cb18-93" aria-hidden="true" tabindex="-1"></a>month_renaming <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb18-94"><a href="#cb18-94" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DJF'</span> <span class="ot">=</span> <span class="fl">1.00</span>,</span>
+<span id="cb18-95"><a href="#cb18-95" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JFM'</span> <span class="ot">=</span> <span class="fl">2.00</span>,</span>
+<span id="cb18-96"><a href="#cb18-96" aria-hidden="true" tabindex="-1"></a>    <span class="st">'FMA'</span> <span class="ot">=</span> <span class="fl">3.00</span>,</span>
+<span id="cb18-97"><a href="#cb18-97" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAM'</span> <span class="ot">=</span> <span class="fl">4.00</span>,</span>
+<span id="cb18-98"><a href="#cb18-98" aria-hidden="true" tabindex="-1"></a>    <span class="st">'AMJ'</span> <span class="ot">=</span> <span class="fl">5.00</span>,</span>
+<span id="cb18-99"><a href="#cb18-99" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MJJ'</span> <span class="ot">=</span> <span class="fl">6.00</span>,</span>
+<span id="cb18-100"><a href="#cb18-100" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JJA'</span> <span class="ot">=</span> <span class="fl">7.00</span>,</span>
+<span id="cb18-101"><a href="#cb18-101" aria-hidden="true" tabindex="-1"></a>    <span class="st">'JAS'</span> <span class="ot">=</span> <span class="fl">8.00</span>,</span>
+<span id="cb18-102"><a href="#cb18-102" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ASO'</span> <span class="ot">=</span> <span class="fl">9.00</span>,</span>
+<span id="cb18-103"><a href="#cb18-103" aria-hidden="true" tabindex="-1"></a>    <span class="st">'SON'</span> <span class="ot">=</span> <span class="fl">10.00</span>,</span>
+<span id="cb18-104"><a href="#cb18-104" aria-hidden="true" tabindex="-1"></a>    <span class="st">'OND'</span> <span class="ot">=</span> <span class="fl">11.00</span>,</span>
+<span id="cb18-105"><a href="#cb18-105" aria-hidden="true" tabindex="-1"></a>    <span class="st">'NDJ'</span> <span class="ot">=</span> <span class="fl">12.00</span></span>
+<span id="cb18-106"><a href="#cb18-106" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-107"><a href="#cb18-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-108"><a href="#cb18-108" aria-hidden="true" tabindex="-1"></a><span class="co"># convert three month rolling averages into one month and filter between 1988 and 2026</span></span>
+<span id="cb18-109"><a href="#cb18-109" aria-hidden="true" tabindex="-1"></a>oni_filtered <span class="ot">&lt;-</span> oni <span class="sc">|&gt;</span> </span>
+<span id="cb18-110"><a href="#cb18-110" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">month =</span> month_renaming[SEAS]) <span class="sc">|&gt;</span> </span>
+<span id="cb18-111"><a href="#cb18-111" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(</span>
+<span id="cb18-112"><a href="#cb18-112" aria-hidden="true" tabindex="-1"></a>        <span class="at">year =</span> YR,</span>
+<span id="cb18-113"><a href="#cb18-113" aria-hidden="true" tabindex="-1"></a>        <span class="at">mean_sst =</span> TOTAL,</span>
+<span id="cb18-114"><a href="#cb18-114" aria-hidden="true" tabindex="-1"></a>        <span class="at">enso_anomaly =</span> ANOM</span>
+<span id="cb18-115"><a href="#cb18-115" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb18-116"><a href="#cb18-116" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(month, year, mean_sst, enso_anomaly) <span class="sc">|&gt;</span> </span>
+<span id="cb18-117"><a href="#cb18-117" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">between</span>(year, <span class="dv">1988</span>, <span class="dv">2026</span>))</span>
+<span id="cb18-118"><a href="#cb18-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-119"><a href="#cb18-119" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-120"><a href="#cb18-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-123"><a href="#cb18-123" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-124"><a href="#cb18-124" aria-hidden="true" tabindex="-1"></a><span class="co"># convert months into seasons</span></span>
+<span id="cb18-125"><a href="#cb18-125" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> <span class="fu">left_join</span>(upwelling, oni_filtered, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'month'</span>))</span>
+<span id="cb18-126"><a href="#cb18-126" aria-hidden="true" tabindex="-1"></a>season_by_month <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb18-127"><a href="#cb18-127" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Winter"</span>, <span class="st">"Winter"</span>, <span class="st">"Spring"</span>,   <span class="co"># Jan, Feb, Mar</span></span>
+<span id="cb18-128"><a href="#cb18-128" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Spring"</span>, <span class="st">"Spring"</span>, <span class="st">"Summer"</span>,   <span class="co"># Apr, May, Jun</span></span>
+<span id="cb18-129"><a href="#cb18-129" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Summer"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>,     <span class="co"># Jul, Aug, Sep</span></span>
+<span id="cb18-130"><a href="#cb18-130" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Fall"</span>,   <span class="st">"Fall"</span>,   <span class="st">"Winter"</span>    <span class="co"># Oct, Nov, Dec</span></span>
+<span id="cb18-131"><a href="#cb18-131" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb18-132"><a href="#cb18-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-135"><a href="#cb18-135" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-136"><a href="#cb18-136" aria-hidden="true" tabindex="-1"></a>upwelling <span class="sc">|&gt;</span> </span>
-<span id="cb18-137"><a href="#cb18-137" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="fu">c</span>(cuti, beuti), <span class="at">names_to =</span> <span class="st">"index"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb18-138"><a href="#cb18-138" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(enso_anomaly, value)) <span class="sc">+</span></span>
-<span id="cb18-139"><a href="#cb18-139" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb18-140"><a href="#cb18-140" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> index, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb18-141"><a href="#cb18-141" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Monthly value"</span>)</span>
-<span id="cb18-142"><a href="#cb18-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-143"><a href="#cb18-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-144"><a href="#cb18-144" aria-hidden="true" tabindex="-1"></a>Figure 1: Monthly BEUTI (left, mmol s⁻¹ m⁻¹) and CUTI (right, m² s⁻¹) vs. ONI for all latitudes from 32–42°N, 1988–2026. Each point is one month at one latitude. Neither index shows a strong linear relationship with ONI when all seasons and latitudes are pooled, but the highest upwelling values occur under neutral and La Niña conditions. During strong El Niño conditions (ONI &gt; 1.5 °C), BEUTI stays mostly below 15.</span>
-<span id="cb18-145"><a href="#cb18-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-146"><a href="#cb18-146" aria-hidden="true" tabindex="-1"></a><span class="fu"># Statistical Model:</span></span>
-<span id="cb18-147"><a href="#cb18-147" aria-hidden="true" tabindex="-1"></a>To investigate geographical differences in the relationship between ENSO and coastal upwelling, we developed two linear regression models focusing on representative locations in Southern California (33°N) and Northern California (39°N). Spring was selected because it corresponds to the onset of the primary upwelling season along much of the California coast. </span>
-<span id="cb18-148"><a href="#cb18-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-149"><a href="#cb18-149" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb18-150"><a href="#cb18-150" aria-hidden="true" tabindex="-1"></a>Y_i = \beta_0 + \beta_1\,\text{ENSO} + \beta_2\,\text{NorCal} + \beta_3\,(\text{ENSO} \times \text{NorCal}) + \varepsilon<span class="sc">\\</span></span>
-<span id="cb18-151"><a href="#cb18-151" aria-hidden="true" tabindex="-1"></a>Y_1 = CUTI<span class="sc">\\</span></span>
-<span id="cb18-152"><a href="#cb18-152" aria-hidden="true" tabindex="-1"></a>Y_2 = BEAUTI</span>
-<span id="cb18-153"><a href="#cb18-153" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb18-154"><a href="#cb18-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-155"><a href="#cb18-155" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hypthosis Test:</span></span>
+<span id="cb18-133"><a href="#cb18-133" aria-hidden="true" tabindex="-1"></a><span class="co"># offset California's latitude range to 0 to 10°N</span></span>
+<span id="cb18-134"><a href="#cb18-134" aria-hidden="true" tabindex="-1"></a>upwelling <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
+<span id="cb18-135"><a href="#cb18-135" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">seasons =</span> season_by_month[month]) <span class="sc">|&gt;</span> </span>
+<span id="cb18-136"><a href="#cb18-136" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">lat_c =</span> latitude <span class="sc">-</span> <span class="dv">32</span>)</span>
+<span id="cb18-137"><a href="#cb18-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-138"><a href="#cb18-138" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-139"><a href="#cb18-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-142"><a href="#cb18-142" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-143"><a href="#cb18-143" aria-hidden="true" tabindex="-1"></a><span class="co"># visualize the BEUTI and CUTI values based on ENSO anomaly values  </span></span>
+<span id="cb18-144"><a href="#cb18-144" aria-hidden="true" tabindex="-1"></a>upwelling <span class="sc">|&gt;</span> </span>
+<span id="cb18-145"><a href="#cb18-145" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="fu">c</span>(cuti, beuti), <span class="at">names_to =</span> <span class="st">"index"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-146"><a href="#cb18-146" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(enso_anomaly, value)) <span class="sc">+</span></span>
+<span id="cb18-147"><a href="#cb18-147" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb18-148"><a href="#cb18-148" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> index, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb18-149"><a href="#cb18-149" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Monthly value"</span>)</span>
+<span id="cb18-150"><a href="#cb18-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-151"><a href="#cb18-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-152"><a href="#cb18-152" aria-hidden="true" tabindex="-1"></a>Figure 1: Monthly BEUTI (left, mmol s⁻¹ m⁻¹) and CUTI (right, m² s⁻¹) vs. ONI for all latitudes from 32–42°N, 1988–2026. Each point is one month at one latitude. Neither index shows a strong linear relationship with ONI when all seasons and latitudes are pooled, but the highest upwelling values occur under neutral and La Niña conditions. During strong El Niño conditions (ONI &gt; 1.5 °C), BEUTI stays mostly below 15.</span>
+<span id="cb18-153"><a href="#cb18-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-154"><a href="#cb18-154" aria-hidden="true" tabindex="-1"></a><span class="fu"># Statistical Model:</span></span>
+<span id="cb18-155"><a href="#cb18-155" aria-hidden="true" tabindex="-1"></a>To investigate geographical differences in the relationship between ENSO and coastal upwelling, we developed two linear regression models focusing on representative locations in Southern California (33°N) and Northern California (39°N). Spring was selected because it corresponds to the onset of the primary upwelling season along much of the California coast. </span>
 <span id="cb18-156"><a href="#cb18-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-157"><a href="#cb18-157" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Test 1: CUTI</span></span>
-<span id="cb18-158"><a href="#cb18-158" aria-hidden="true" tabindex="-1"></a>Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$ : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.</span>
-<span id="cb18-159"><a href="#cb18-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-160"><a href="#cb18-160" aria-hidden="true" tabindex="-1"></a>Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$ : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.</span>
-<span id="cb18-161"><a href="#cb18-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-162"><a href="#cb18-162" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Test 1: BEUTI</span></span>
-<span id="cb18-163"><a href="#cb18-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-164"><a href="#cb18-164" aria-hidden="true" tabindex="-1"></a>Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.</span>
-<span id="cb18-165"><a href="#cb18-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-166"><a href="#cb18-166" aria-hidden="true" tabindex="-1"></a>Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.</span>
+<span id="cb18-157"><a href="#cb18-157" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb18-158"><a href="#cb18-158" aria-hidden="true" tabindex="-1"></a>Y_i = \beta_0 + \beta_1\,\text{ENSO} + \beta_2\,\text{NorCal} + \beta_3\,(\text{ENSO} \times \text{NorCal}) + \varepsilon<span class="sc">\\</span></span>
+<span id="cb18-159"><a href="#cb18-159" aria-hidden="true" tabindex="-1"></a>Y_1 = CUTI<span class="sc">\\</span></span>
+<span id="cb18-160"><a href="#cb18-160" aria-hidden="true" tabindex="-1"></a>Y_2 = BEAUTI</span>
+<span id="cb18-161"><a href="#cb18-161" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb18-162"><a href="#cb18-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-163"><a href="#cb18-163" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hypthosis Test:</span></span>
+<span id="cb18-164"><a href="#cb18-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-165"><a href="#cb18-165" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Test 1: CUTI</span></span>
+<span id="cb18-166"><a href="#cb18-166" aria-hidden="true" tabindex="-1"></a>Null Hypothesis: $H_0:\beta_1=\beta_3=0$ : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.</span>
 <span id="cb18-167"><a href="#cb18-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-168"><a href="#cb18-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-171"><a href="#cb18-171" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-172"><a href="#cb18-172" aria-hidden="true" tabindex="-1"></a>socal_lat  <span class="ot">&lt;-</span> <span class="dv">33</span></span>
-<span id="cb18-173"><a href="#cb18-173" aria-hidden="true" tabindex="-1"></a>norcal_lat <span class="ot">&lt;-</span> <span class="dv">39</span></span>
-<span id="cb18-174"><a href="#cb18-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-175"><a href="#cb18-175" aria-hidden="true" tabindex="-1"></a>spring <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
-<span id="cb18-176"><a href="#cb18-176" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(seasons <span class="sc">==</span> <span class="st">"Spring"</span>, latitude <span class="sc">%in%</span> <span class="fu">c</span>(socal_lat, norcal_lat)) <span class="sc">|&gt;</span></span>
-<span id="cb18-177"><a href="#cb18-177" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">region =</span> <span class="fu">factor</span>(<span class="fu">if_else</span>(latitude <span class="sc">==</span> socal_lat, <span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>),</span>
-<span id="cb18-178"><a href="#cb18-178" aria-hidden="true" tabindex="-1"></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb18-179"><a href="#cb18-179" aria-hidden="true" tabindex="-1"></a>    <span class="fu">drop_na</span>(beuti, cuti, enso_anomaly)</span>
-<span id="cb18-180"><a href="#cb18-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-181"><a href="#cb18-181" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring <span class="sc">|&gt;</span></span>
-<span id="cb18-182"><a href="#cb18-182" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(year, region) <span class="sc">|&gt;</span></span>
-<span id="cb18-183"><a href="#cb18-183" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">beuti =</span> <span class="fu">mean</span>(beuti),</span>
-<span id="cb18-184"><a href="#cb18-184" aria-hidden="true" tabindex="-1"></a>            <span class="at">cuti =</span> <span class="fu">mean</span>(cuti),</span>
-<span id="cb18-185"><a href="#cb18-185" aria-hidden="true" tabindex="-1"></a>            <span class="at">enso_anomaly =</span> <span class="fu">mean</span>(enso_anomaly),</span>
-<span id="cb18-186"><a href="#cb18-186" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb18-187"><a href="#cb18-187" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-188"><a href="#cb18-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-189"><a href="#cb18-189" aria-hidden="true" tabindex="-1"></a><span class="fu">### Regression Model: CUTI</span></span>
-<span id="cb18-192"><a href="#cb18-192" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-193"><a href="#cb18-193" aria-hidden="true" tabindex="-1"></a>region_cuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(cuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
-<span id="cb18-194"><a href="#cb18-194" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_cuti)</span>
-<span id="cb18-195"><a href="#cb18-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-196"><a href="#cb18-196" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-197"><a href="#cb18-197" aria-hidden="true" tabindex="-1"></a>During ENSO-neutral conditions, predicted spring CUTI is approximately 0.50 m² s⁻¹ in Southern California and 1.15 m² s⁻¹ in Northern California. For every 1°C increase in ONI, predicted CUTI decreases by approximately 0.03 m² s⁻¹ in Southern California and 0.23 m² s⁻¹ in Northern California. These estimates suggest that physical coastal upwelling at the northern study location is more sensitive to warmer ENSO conditions.</span>
-<span id="cb18-198"><a href="#cb18-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-201"><a href="#cb18-201" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-202"><a href="#cb18-202" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> cuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
-<span id="cb18-203"><a href="#cb18-203" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb18-204"><a href="#cb18-204" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb18-205"><a href="#cb18-205" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring CUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span>
-<span id="cb18-206"><a href="#cb18-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-207"><a href="#cb18-207" aria-hidden="true" tabindex="-1"></a>Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years. </span>
+<span id="cb18-168"><a href="#cb18-168" aria-hidden="true" tabindex="-1"></a>Alternative Hypothesis: $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$ : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.</span>
+<span id="cb18-169"><a href="#cb18-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-170"><a href="#cb18-170" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Test 1: BEUTI</span></span>
+<span id="cb18-171"><a href="#cb18-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-172"><a href="#cb18-172" aria-hidden="true" tabindex="-1"></a>Null Hypothesis: $H_0:\beta_1=\beta_3=0$. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.</span>
+<span id="cb18-173"><a href="#cb18-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-174"><a href="#cb18-174" aria-hidden="true" tabindex="-1"></a>Alternative Hypothesis: $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.</span>
+<span id="cb18-175"><a href="#cb18-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-176"><a href="#cb18-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-179"><a href="#cb18-179" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-180"><a href="#cb18-180" aria-hidden="true" tabindex="-1"></a><span class="co"># latitudes for Southern and Northern California</span></span>
+<span id="cb18-181"><a href="#cb18-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-182"><a href="#cb18-182" aria-hidden="true" tabindex="-1"></a>socal_lat  <span class="ot">&lt;-</span> <span class="dv">33</span></span>
+<span id="cb18-183"><a href="#cb18-183" aria-hidden="true" tabindex="-1"></a>norcal_lat <span class="ot">&lt;-</span> <span class="dv">39</span></span>
+<span id="cb18-184"><a href="#cb18-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-185"><a href="#cb18-185" aria-hidden="true" tabindex="-1"></a><span class="co"># filter dataset to only spring seasons and set region to SoCal and NorCal</span></span>
+<span id="cb18-186"><a href="#cb18-186" aria-hidden="true" tabindex="-1"></a>spring <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
+<span id="cb18-187"><a href="#cb18-187" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(seasons <span class="sc">==</span> <span class="st">"Spring"</span>, latitude <span class="sc">%in%</span> <span class="fu">c</span>(socal_lat, norcal_lat)) <span class="sc">|&gt;</span></span>
+<span id="cb18-188"><a href="#cb18-188" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">region =</span> <span class="fu">factor</span>(<span class="fu">if_else</span>(latitude <span class="sc">==</span> socal_lat, <span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>),</span>
+<span id="cb18-189"><a href="#cb18-189" aria-hidden="true" tabindex="-1"></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb18-190"><a href="#cb18-190" aria-hidden="true" tabindex="-1"></a>    <span class="fu">drop_na</span>(beuti, cuti, enso_anomaly)</span>
+<span id="cb18-191"><a href="#cb18-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-192"><a href="#cb18-192" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate annual spring averages in both NorCal and SoCal</span></span>
+<span id="cb18-193"><a href="#cb18-193" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring <span class="sc">|&gt;</span></span>
+<span id="cb18-194"><a href="#cb18-194" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(year, region) <span class="sc">|&gt;</span></span>
+<span id="cb18-195"><a href="#cb18-195" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">beuti =</span> <span class="fu">mean</span>(beuti),</span>
+<span id="cb18-196"><a href="#cb18-196" aria-hidden="true" tabindex="-1"></a>            <span class="at">cuti =</span> <span class="fu">mean</span>(cuti),</span>
+<span id="cb18-197"><a href="#cb18-197" aria-hidden="true" tabindex="-1"></a>            <span class="at">enso_anomaly =</span> <span class="fu">mean</span>(enso_anomaly),</span>
+<span id="cb18-198"><a href="#cb18-198" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb18-199"><a href="#cb18-199" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-200"><a href="#cb18-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-201"><a href="#cb18-201" aria-hidden="true" tabindex="-1"></a><span class="fu">### Regression Model: CUTI</span></span>
+<span id="cb18-204"><a href="#cb18-204" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-205"><a href="#cb18-205" aria-hidden="true" tabindex="-1"></a><span class="co"># linear regression model for CUTI</span></span>
+<span id="cb18-206"><a href="#cb18-206" aria-hidden="true" tabindex="-1"></a>region_cuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(cuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
+<span id="cb18-207"><a href="#cb18-207" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_cuti)</span>
 <span id="cb18-208"><a href="#cb18-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-209"><a href="#cb18-209" aria-hidden="true" tabindex="-1"></a><span class="fu">### Regression Model: BEUTI</span></span>
-<span id="cb18-212"><a href="#cb18-212" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-213"><a href="#cb18-213" aria-hidden="true" tabindex="-1"></a>region_beuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(beuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
-<span id="cb18-214"><a href="#cb18-214" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_beuti)</span>
-<span id="cb18-215"><a href="#cb18-215" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-216"><a href="#cb18-216" aria-hidden="true" tabindex="-1"></a>Compared to Southern California, Northern California exhibits a more pronounced negative relationship between ENSO and nitrate transport. During ENSO-neutral conditions, predicted BEUTI in Northern California is approximately 19.2 mmol s⁻¹ m⁻¹ and decreases by approximately 7.2 mmol s⁻¹ m⁻¹ for every 1°C increase in ONI. In contrast, Southern California exhibits a relatively small decline in BEUTI. The difference between the regional slopes suggests that nitrate transport at the northern study location may be more sensitive to ENSO conditions.</span>
-<span id="cb18-217"><a href="#cb18-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-220"><a href="#cb18-220" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-221"><a href="#cb18-221" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> beuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
-<span id="cb18-222"><a href="#cb18-222" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb18-223"><a href="#cb18-223" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb18-224"><a href="#cb18-224" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring BEUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span>
-<span id="cb18-225"><a href="#cb18-225" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-226"><a href="#cb18-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span> </span>
-<span id="cb18-227"><a href="#cb18-227" aria-hidden="true" tabindex="-1"></a>Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal.</span>
-<span id="cb18-228"><a href="#cb18-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-229"><a href="#cb18-229" aria-hidden="true" tabindex="-1"></a><span class="fu">## Residual Autocorrelation</span></span>
-<span id="cb18-230"><a href="#cb18-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-233"><a href="#cb18-233" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-234"><a href="#cb18-234" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring_yearly <span class="sc">|&gt;</span></span>
-<span id="cb18-235"><a href="#cb18-235" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb18-236"><a href="#cb18-236" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="fu">residuals</span>(region_cuti),</span>
-<span id="cb18-237"><a href="#cb18-237" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="fu">residuals</span>(region_beuti)</span>
-<span id="cb18-238"><a href="#cb18-238" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-239"><a href="#cb18-239" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
-<span id="cb18-240"><a href="#cb18-240" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(</span>
-<span id="cb18-241"><a href="#cb18-241" aria-hidden="true" tabindex="-1"></a>        <span class="at">cols =</span> <span class="fu">c</span>(cuti_residuals, beuti_residuals),</span>
-<span id="cb18-242"><a href="#cb18-242" aria-hidden="true" tabindex="-1"></a>        <span class="at">names_to =</span> <span class="st">"index"</span>,</span>
-<span id="cb18-243"><a href="#cb18-243" aria-hidden="true" tabindex="-1"></a>        <span class="at">values_to =</span> <span class="st">"residual"</span></span>
-<span id="cb18-244"><a href="#cb18-244" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb18-245"><a href="#cb18-245" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">index =</span> <span class="fu">recode</span>(</span>
-<span id="cb18-246"><a href="#cb18-246" aria-hidden="true" tabindex="-1"></a>        index,</span>
-<span id="cb18-247"><a href="#cb18-247" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="st">"CUTI"</span>,</span>
-<span id="cb18-248"><a href="#cb18-248" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="st">"BEUTI"</span></span>
-<span id="cb18-249"><a href="#cb18-249" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">|&gt;</span></span>
-<span id="cb18-250"><a href="#cb18-250" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> residual)) <span class="sc">+</span></span>
-<span id="cb18-251"><a href="#cb18-251" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb18-252"><a href="#cb18-252" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb18-253"><a href="#cb18-253" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb18-254"><a href="#cb18-254" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(index, region),</span>
-<span id="cb18-255"><a href="#cb18-255" aria-hidden="true" tabindex="-1"></a>               <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb18-256"><a href="#cb18-256" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb18-257"><a href="#cb18-257" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Temporal Distribution of Upwelling Residuals"</span>,</span>
-<span id="cb18-258"><a href="#cb18-258" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Year"</span>,</span>
-<span id="cb18-259"><a href="#cb18-259" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Residual"</span></span>
-<span id="cb18-260"><a href="#cb18-260" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-261"><a href="#cb18-261" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-262"><a href="#cb18-262" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-263"><a href="#cb18-263" aria-hidden="true" tabindex="-1"></a>Figure 4: Temporal distribution of annual spring CUTI and BEUTI residuals in Southern California (33°N) and Northern California (39°N) from 1988 to 2026. Each point represents the difference between the observed and predicted upwelling values, while the dashed horizontal line represents a residual of zero. In Southern California, both indices exhibit periods of consecutive positive and negative residuals, particularly during the earlier years of the study. Northern California exhibits more frequent fluctuations and greater residual variability for both indices. These patterns suggest potential temporal autocorrelation and unequal residual variance between the two regions.</span>
-<span id="cb18-264"><a href="#cb18-264" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-267"><a href="#cb18-267" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-268"><a href="#cb18-268" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
-<span id="cb18-269"><a href="#cb18-269" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(region, year) <span class="sc">|&gt;</span></span>
-<span id="cb18-270"><a href="#cb18-270" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(region) <span class="sc">|&gt;</span></span>
-<span id="cb18-271"><a href="#cb18-271" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb18-272"><a href="#cb18-272" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_cuti =</span> <span class="fu">lag</span>(cuti_residuals),</span>
-<span id="cb18-273"><a href="#cb18-273" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_beuti =</span> <span class="fu">lag</span>(beuti_residuals),</span>
-<span id="cb18-274"><a href="#cb18-274" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_year =</span> <span class="fu">lag</span>(year)</span>
-<span id="cb18-275"><a href="#cb18-275" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb18-276"><a href="#cb18-276" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">-</span> previous_year <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb18-277"><a href="#cb18-277" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(</span>
-<span id="cb18-278"><a href="#cb18-278" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
-<span id="cb18-279"><a href="#cb18-279" aria-hidden="true" tabindex="-1"></a>            cuti_residuals, previous_cuti,</span>
-<span id="cb18-280"><a href="#cb18-280" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
-<span id="cb18-281"><a href="#cb18-281" aria-hidden="true" tabindex="-1"></a>        ),</span>
-<span id="cb18-282"><a href="#cb18-282" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
-<span id="cb18-283"><a href="#cb18-283" aria-hidden="true" tabindex="-1"></a>            beuti_residuals, previous_beuti,</span>
-<span id="cb18-284"><a href="#cb18-284" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
-<span id="cb18-285"><a href="#cb18-285" aria-hidden="true" tabindex="-1"></a>        ),</span>
-<span id="cb18-286"><a href="#cb18-286" aria-hidden="true" tabindex="-1"></a>        <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb18-287"><a href="#cb18-287" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb18-288"><a href="#cb18-288" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span>
-<span id="cb18-289"><a href="#cb18-289" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-290"><a href="#cb18-290" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-291"><a href="#cb18-291" aria-hidden="true" tabindex="-1"></a>**Table 1:** Lag-one autocorrelation coefficients for CUTI and BEUTI residuals in Northern and Southern California. Both indices exhibit stronger positive temporal autocorrelation in Southern California than in Northern California. BEUTI has the highest autocorrelation in Southern California (0.387), followed by CUTI (0.301). In comparison, Northern California exhibits weaker positive autocorrelation for both CUTI (0.208) and BEUTI (0.115).</span>
-<span id="cb18-292"><a href="#cb18-292" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-293"><a href="#cb18-293" aria-hidden="true" tabindex="-1"></a>There is a stronger positive autocorrelation obersved in Southern California suggesting that our model potentially does not fully capture the temporal variability of upwelling. Years that saw high predicted averages of water/nitrate transport tended to follow up with years that follow a similar trend. This tells us that there are other oceanographic processes beyond ENSO events that affects upwelling. </span>
-<span id="cb18-294"><a href="#cb18-294" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-295"><a href="#cb18-295" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistical Inference </span></span>
-<span id="cb18-296"><a href="#cb18-296" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-299"><a href="#cb18-299" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-300"><a href="#cb18-300" aria-hidden="true" tabindex="-1"></a>region_cuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb18-301"><a href="#cb18-301" aria-hidden="true" tabindex="-1"></a>  cuti <span class="sc">~</span> region,</span>
-<span id="cb18-302"><a href="#cb18-302" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> spring_yearly</span>
-<span id="cb18-303"><a href="#cb18-303" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb18-304"><a href="#cb18-304" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-305"><a href="#cb18-305" aria-hidden="true" tabindex="-1"></a>region_beuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb18-306"><a href="#cb18-306" aria-hidden="true" tabindex="-1"></a>  beuti <span class="sc">~</span> region,</span>
-<span id="cb18-307"><a href="#cb18-307" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> spring_yearly</span>
-<span id="cb18-308"><a href="#cb18-308" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb18-309"><a href="#cb18-309" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-310"><a href="#cb18-310" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_cuti_null, region_cuti)</span>
-<span id="cb18-311"><a href="#cb18-311" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_beuti_null, region_beuti)</span>
-<span id="cb18-312"><a href="#cb18-312" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-313"><a href="#cb18-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-314"><a href="#cb18-314" aria-hidden="true" tabindex="-1"></a>To evaluate whether ENSO anomalies improve our ability to explain coastal upwelling, we conducted partial F-tests comparing models with and without ENSO and its interaction with region. Both CUTI (p = 0.0033) and BEUTI (p &lt; 0.001) exhibited statistically significant associations with ENSO under conventional linear regression assumptions.</span>
-<span id="cb18-315"><a href="#cb18-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-316"><a href="#cb18-316" aria-hidden="true" tabindex="-1"></a>These findings suggest that ENSO anomalies are associated with both physical coastal upwelling and nitrate transport during spring in at least one of the two study locations in different parts of California. However, the potential temporal autocorrelation and unequal residual variance identified in our model diagnostics may affect the reliability of these hypothesis tests. </span>
-<span id="cb18-317"><a href="#cb18-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-318"><a href="#cb18-318" aria-hidden="true" tabindex="-1"></a><span class="fu"># Conclusions:</span></span>
-<span id="cb18-319"><a href="#cb18-319" aria-hidden="true" tabindex="-1"></a>Our analysis suggests that the relationship between ENSO and spring coastal upwelling differs between Northern and Southern California. In Northern California, both physical water transport and nitrate transport demonstrated a stronger negative relationships with ENSO anomalies than in Southern California. A 1°C increase in ONI was associated with an estimated decrease in nitrate transport of approximately 7.2 mmol s⁻¹ m⁻¹ in Northern California, while Southern California exhibited a relatively small decline.</span>
-<span id="cb18-320"><a href="#cb18-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-321"><a href="#cb18-321" aria-hidden="true" tabindex="-1"></a>The substantial decline in nitrate transport suggests that changes in the volume of upwelled water may not be the only contributing factor to the volume of nitrate transport associated with ENSO. Other oceanographic processes, such as changes in thermocline depth and subsurface nutrient concentrations, may also influence the availability of nutrients transported into surface waters.</span>
+<span id="cb18-209"><a href="#cb18-209" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-210"><a href="#cb18-210" aria-hidden="true" tabindex="-1"></a>During ENSO-neutral conditions, predicted spring CUTI is approximately 0.50 m² s⁻¹ in Southern California and 1.15 m² s⁻¹ in Northern California. For every 1°C increase in ONI, predicted CUTI decreases by approximately 0.03 m² s⁻¹ in Southern California and 0.23 m² s⁻¹ in Northern California. These estimates suggest that physical coastal upwelling at the northern study location is more sensitive to warmer ENSO conditions. </span>
+<span id="cb18-211"><a href="#cb18-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-214"><a href="#cb18-214" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-215"><a href="#cb18-215" aria-hidden="true" tabindex="-1"></a><span class="co"># visualize the relationship between ENSO and mean CUTI during spring season in NorCal and SoCal</span></span>
+<span id="cb18-216"><a href="#cb18-216" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> cuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
+<span id="cb18-217"><a href="#cb18-217" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb18-218"><a href="#cb18-218" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span>       <span class="co"># add 95% confidence interval for both lines</span></span>
+<span id="cb18-219"><a href="#cb18-219" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring CUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span>
+<span id="cb18-220"><a href="#cb18-220" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-221"><a href="#cb18-221" aria-hidden="true" tabindex="-1"></a>Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years. The wider confidence interval on the Northern California line compared to Southernn California indicates greater uncertainty in the estimated relationship between ENSO and physical coastal upwelling.</span>
+<span id="cb18-222"><a href="#cb18-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-223"><a href="#cb18-223" aria-hidden="true" tabindex="-1"></a><span class="fu">### Regression Model: BEUTI</span></span>
+<span id="cb18-226"><a href="#cb18-226" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-227"><a href="#cb18-227" aria-hidden="true" tabindex="-1"></a><span class="co"># linear regression model for BEUTI</span></span>
+<span id="cb18-228"><a href="#cb18-228" aria-hidden="true" tabindex="-1"></a>region_beuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(beuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
+<span id="cb18-229"><a href="#cb18-229" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_beuti)</span>
+<span id="cb18-230"><a href="#cb18-230" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-231"><a href="#cb18-231" aria-hidden="true" tabindex="-1"></a>Compared to Southern California, Northern California exhibits a more pronounced negative relationship between ENSO and nitrate transport. During ENSO-neutral conditions, predicted BEUTI in Northern California is approximately 19.2 mmol s⁻¹ m⁻¹ and decreases by approximately 7.2 mmol s⁻¹ m⁻¹ for every 1°C increase in ONI. In contrast, Southern California exhibits a relatively small decline in BEUTI. The difference between the regional slopes suggests that nitrate transport at the northern study location may be more sensitive to ENSO conditions.</span>
+<span id="cb18-232"><a href="#cb18-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-235"><a href="#cb18-235" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-236"><a href="#cb18-236" aria-hidden="true" tabindex="-1"></a><span class="co"># visualize the relationship between ENSO and mean BEUTI during spring season in NorCal and SoCal</span></span>
+<span id="cb18-237"><a href="#cb18-237" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> beuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
+<span id="cb18-238"><a href="#cb18-238" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb18-239"><a href="#cb18-239" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span>    <span class="co"># add 95% confidence interval for each line</span></span>
+<span id="cb18-240"><a href="#cb18-240" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring BEUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span>
+<span id="cb18-241"><a href="#cb18-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-242"><a href="#cb18-242" aria-hidden="true" tabindex="-1"></a><span class="in">```</span> </span>
+<span id="cb18-243"><a href="#cb18-243" aria-hidden="true" tabindex="-1"></a>Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal. The wider confidence interval on the Northern California line reflects greater uncertainty in the estimated mean BEUTI values while the narrower confidence interval in Southern California shows more precise estimates of nutrient transport across different ENSO conditions.</span>
+<span id="cb18-244"><a href="#cb18-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-245"><a href="#cb18-245" aria-hidden="true" tabindex="-1"></a><span class="fu">## Residual Autocorrelation</span></span>
+<span id="cb18-246"><a href="#cb18-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-249"><a href="#cb18-249" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-250"><a href="#cb18-250" aria-hidden="true" tabindex="-1"></a><span class="co"># extract residuals from regression models </span></span>
+<span id="cb18-251"><a href="#cb18-251" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring_yearly <span class="sc">|&gt;</span></span>
+<span id="cb18-252"><a href="#cb18-252" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb18-253"><a href="#cb18-253" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="fu">residuals</span>(region_cuti),</span>
+<span id="cb18-254"><a href="#cb18-254" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="fu">residuals</span>(region_beuti)</span>
+<span id="cb18-255"><a href="#cb18-255" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb18-256"><a href="#cb18-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-257"><a href="#cb18-257" aria-hidden="true" tabindex="-1"></a><span class="co"># reshape dataset </span></span>
+<span id="cb18-258"><a href="#cb18-258" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
+<span id="cb18-259"><a href="#cb18-259" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(</span>
+<span id="cb18-260"><a href="#cb18-260" aria-hidden="true" tabindex="-1"></a>        <span class="at">cols =</span> <span class="fu">c</span>(cuti_residuals, beuti_residuals),</span>
+<span id="cb18-261"><a href="#cb18-261" aria-hidden="true" tabindex="-1"></a>        <span class="at">names_to =</span> <span class="st">"index"</span>,</span>
+<span id="cb18-262"><a href="#cb18-262" aria-hidden="true" tabindex="-1"></a>        <span class="at">values_to =</span> <span class="st">"residual"</span></span>
+<span id="cb18-263"><a href="#cb18-263" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb18-264"><a href="#cb18-264" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">index =</span> <span class="fu">recode</span>(     <span class="co"># rename indices </span></span>
+<span id="cb18-265"><a href="#cb18-265" aria-hidden="true" tabindex="-1"></a>        index,</span>
+<span id="cb18-266"><a href="#cb18-266" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="st">"CUTI"</span>,</span>
+<span id="cb18-267"><a href="#cb18-267" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="st">"BEUTI"</span></span>
+<span id="cb18-268"><a href="#cb18-268" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">|&gt;</span></span>
+<span id="cb18-269"><a href="#cb18-269" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> residual)) <span class="sc">+</span>       <span class="co"># visualize residuals over time to identify temporal autocorrelation</span></span>
+<span id="cb18-270"><a href="#cb18-270" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb18-271"><a href="#cb18-271" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb18-272"><a href="#cb18-272" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb18-273"><a href="#cb18-273" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(index, region),</span>
+<span id="cb18-274"><a href="#cb18-274" aria-hidden="true" tabindex="-1"></a>               <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb18-275"><a href="#cb18-275" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb18-276"><a href="#cb18-276" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Temporal Distribution of Upwelling Residuals"</span>,</span>
+<span id="cb18-277"><a href="#cb18-277" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb18-278"><a href="#cb18-278" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Residual"</span></span>
+<span id="cb18-279"><a href="#cb18-279" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb18-280"><a href="#cb18-280" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-281"><a href="#cb18-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-282"><a href="#cb18-282" aria-hidden="true" tabindex="-1"></a>Figure 4: Temporal distribution of annual spring CUTI and BEUTI residuals in Southern California (33°N) and Northern California (39°N) from 1988 to 2026. Each point represents the difference between the observed and predicted upwelling values, while the dashed horizontal line represents a residual of zero. In Southern California, both indices exhibit periods of consecutive positive and negative residuals, particularly during the earlier years of the study. Northern California exhibits more frequent fluctuations and greater residual variability for both indices. These patterns suggest potential temporal autocorrelation and unequal residual variance between the two regions.</span>
+<span id="cb18-283"><a href="#cb18-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-286"><a href="#cb18-286" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-287"><a href="#cb18-287" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate one year lag for temporal autocorrelation </span></span>
+<span id="cb18-288"><a href="#cb18-288" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
+<span id="cb18-289"><a href="#cb18-289" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(region, year) <span class="sc">|&gt;</span></span>
+<span id="cb18-290"><a href="#cb18-290" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(region) <span class="sc">|&gt;</span></span>
+<span id="cb18-291"><a href="#cb18-291" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(                 <span class="co"># obtain residuals and the year from previous observation</span></span>
+<span id="cb18-292"><a href="#cb18-292" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_cuti =</span> <span class="fu">lag</span>(cuti_residuals),</span>
+<span id="cb18-293"><a href="#cb18-293" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_beuti =</span> <span class="fu">lag</span>(beuti_residuals),</span>
+<span id="cb18-294"><a href="#cb18-294" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_year =</span> <span class="fu">lag</span>(year)</span>
+<span id="cb18-295"><a href="#cb18-295" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb18-296"><a href="#cb18-296" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">-</span> previous_year <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span>     <span class="co"># keep only observations that are exactly one year apart </span></span>
+<span id="cb18-297"><a href="#cb18-297" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(              <span class="co"># calculate correlations between current and previous residuals</span></span>
+<span id="cb18-298"><a href="#cb18-298" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
+<span id="cb18-299"><a href="#cb18-299" aria-hidden="true" tabindex="-1"></a>            cuti_residuals, previous_cuti,</span>
+<span id="cb18-300"><a href="#cb18-300" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
+<span id="cb18-301"><a href="#cb18-301" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb18-302"><a href="#cb18-302" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
+<span id="cb18-303"><a href="#cb18-303" aria-hidden="true" tabindex="-1"></a>            beuti_residuals, previous_beuti,</span>
+<span id="cb18-304"><a href="#cb18-304" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
+<span id="cb18-305"><a href="#cb18-305" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb18-306"><a href="#cb18-306" aria-hidden="true" tabindex="-1"></a>        <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb18-307"><a href="#cb18-307" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb18-308"><a href="#cb18-308" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span>
+<span id="cb18-309"><a href="#cb18-309" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-310"><a href="#cb18-310" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-311"><a href="#cb18-311" aria-hidden="true" tabindex="-1"></a>**Table 1:** Lag-one autocorrelation coefficients for CUTI and BEUTI residuals in Northern and Southern California. Both indices exhibit stronger positive temporal autocorrelation in Southern California than in Northern California. BEUTI has the highest autocorrelation in Southern California (0.387), followed by CUTI (0.301). In comparison, Northern California exhibits weaker positive autocorrelation for both CUTI (0.208) and BEUTI (0.115).</span>
+<span id="cb18-312"><a href="#cb18-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-313"><a href="#cb18-313" aria-hidden="true" tabindex="-1"></a>There is a stronger positive autocorrelation obersved in Southern California suggesting that our model potentially does not fully capture the temporal variability of upwelling. Years that saw high predicted averages of water/nitrate transport tended to follow up with years that follow a similar trend. This tells us that there are other oceanographic processes beyond ENSO events that affects upwelling. </span>
+<span id="cb18-314"><a href="#cb18-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-315"><a href="#cb18-315" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistical Inference </span></span>
+<span id="cb18-316"><a href="#cb18-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-319"><a href="#cb18-319" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-320"><a href="#cb18-320" aria-hidden="true" tabindex="-1"></a><span class="co"># simplified regression model </span></span>
+<span id="cb18-321"><a href="#cb18-321" aria-hidden="true" tabindex="-1"></a>region_cuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(cuti <span class="sc">~</span> region, <span class="at">data =</span> spring_yearly)</span>
 <span id="cb18-322"><a href="#cb18-322" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-323"><a href="#cb18-323" aria-hidden="true" tabindex="-1"></a>These regional differences are important because coastal upwelling supports primary productivity and marine ecosystems along the California Current. Understanding which locations may be more sensitive to ENSO conditions could help researchers anticipate changes in marine productivity and inform ecosystem monitoring during El Niño events. Although our conventional hypothesis tests provide evidence of an association between ENSO and coastal upwelling, potential temporal autocorrelation and unequal residual variance introduce uncertainty into our statistical inference.</span>
+<span id="cb18-323"><a href="#cb18-323" aria-hidden="true" tabindex="-1"></a>region_beuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(beuti <span class="sc">~</span> region, <span class="at">data =</span> spring_yearly)</span>
 <span id="cb18-324"><a href="#cb18-324" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-325"><a href="#cb18-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-326"><a href="#cb18-326" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations and future steps:</span></span>
-<span id="cb18-327"><a href="#cb18-327" aria-hidden="true" tabindex="-1"></a>Throughout analysis we encountered several limitations in regards to our data and technique. Even though the monthly observations were aggregated into annual spring averages, residual autocorrelation suggests that temporal dependence is still present especially in Southern California. Additionally, greater residual variability in Northern California suggests potential heteroscedasticity, which may affect the accuracy of conventional standard errors. Because our standard errors may be underestimated, narrower confidence intervals may be a consequence of this leading to the statistical significance of the relationship between ENSO and coastal upwelling to be exaggerated. Another limitation is the geographical and seasonal coverage of our statistical models. By focusing on two specific latitudes during spring, our analysis may not fully encapsulate the variability of coastal upwelling across the entire California coastline or throughout the year.</span>
-<span id="cb18-328"><a href="#cb18-328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-329"><a href="#cb18-329" aria-hidden="true" tabindex="-1"></a>For future steps, incorporating lagged ONI values could also help determine whether coastal upwelling responds to ENSO conditions from previous months or years. Additional environmental variables such as wind stress, thermocline depth, and subsurface nitrate concentrations could provide a more comprehensive understanding of the physical and biological processes connecting ENSO to coastal upwelling. Improving our understanding of the relationship of these processes and how they affect our coastal oceans contribute to allow more efficient and accurate predictions in regards to productivity through ecosystem responses during ENSO events. </span>
-<span id="cb18-330"><a href="#cb18-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-325"><a href="#cb18-325" aria-hidden="true" tabindex="-1"></a><span class="co"># perform F-test to determine if ENSO and region by themselves improves model fit</span></span>
+<span id="cb18-326"><a href="#cb18-326" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_cuti_null, region_cuti)</span>
+<span id="cb18-327"><a href="#cb18-327" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_beuti_null, region_beuti)</span>
+<span id="cb18-328"><a href="#cb18-328" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-329"><a href="#cb18-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-330"><a href="#cb18-330" aria-hidden="true" tabindex="-1"></a>To evaluate whether ENSO anomalies improve our ability to explain coastal upwelling, we conducted partial F-tests comparing models with and without ENSO and its interaction with region. Both CUTI (p = 0.0033) and BEUTI (p &lt; 0.001) exhibited statistically significant associations with ENSO under conventional linear regression assumptions.</span>
 <span id="cb18-331"><a href="#cb18-331" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-332"><a href="#cb18-332" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data Citations:</span></span>
-<span id="cb18-333"><a href="#cb18-333" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Chavez, F. P., Pennington, J. T., Castro, C. G., Ryan, J. P., Michisaki, R. P., Schlining, B., Walz, P., Buck, K. R., McFadyen, A., &amp; Collins, C. A. (2002). Biological and chemical consequences of the 1997–1998 El Niño in central California waters. Progress in Oceanography, 54(1–4), 205–232. https://doi.org/10.1016/S0079-6611(02)00050-2</span>
-<span id="cb18-334"><a href="#cb18-334" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-335"><a href="#cb18-335" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G. (n.d.). Upwelling indices for the U.S. West Coast. Retrieved December 10, 2026, from https://mjacox.com/upwelling-indices/</span>
+<span id="cb18-332"><a href="#cb18-332" aria-hidden="true" tabindex="-1"></a>These findings suggest that ENSO anomalies are associated with both physical coastal upwelling and nitrate transport during spring in at least one of the two study locations in different parts of California. However, the potential temporal autocorrelation and unequal residual variance identified in our model diagnostics may affect the reliability of these hypothesis tests. </span>
+<span id="cb18-333"><a href="#cb18-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-334"><a href="#cb18-334" aria-hidden="true" tabindex="-1"></a><span class="fu"># Conclusions:</span></span>
+<span id="cb18-335"><a href="#cb18-335" aria-hidden="true" tabindex="-1"></a>Our analysis suggests that the relationship between ENSO and spring coastal upwelling differs between Northern and Southern California. In Northern California, both physical water transport and nitrate transport demonstrated a stronger negative relationships with ENSO anomalies than in Southern California. A 1°C increase in ONI was associated with an estimated decrease in nitrate transport of approximately 7.2 mmol s⁻¹ m⁻¹ in Northern California, while Southern California exhibited a relatively small decline.</span>
 <span id="cb18-336"><a href="#cb18-336" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-337"><a href="#cb18-337" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G., Fiechter, J., Moore, A. M., &amp; Edwards, C. A. (2015). ENSO and the California Current coastal upwelling response. Journal of Geophysical Research: Oceans, 120(3), 1691–1702. https://doi.org/10.1002/2014JC010650</span>
+<span id="cb18-337"><a href="#cb18-337" aria-hidden="true" tabindex="-1"></a>The substantial decline in nitrate transport suggests that changes in the volume of upwelled water may not be the only contributing factor to the volume of nitrate transport associated with ENSO. Other oceanographic processes, such as changes in thermocline depth and subsurface nutrient concentrations, may also influence the availability of nutrients transported into surface waters.</span>
 <span id="cb18-338"><a href="#cb18-338" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-339"><a href="#cb18-339" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>NOAA Climate Prediction Center. (n.d.). Cold &amp; warm episodes by season (ERSSTv6): Oceanic Niño Index (ONI). National Weather Service. Retrieved December 10, 2026, from https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/index.php</span>
+<span id="cb18-339"><a href="#cb18-339" aria-hidden="true" tabindex="-1"></a>These regional differences are important because coastal upwelling supports primary productivity and marine ecosystems along the California Current. Understanding which locations may be more sensitive to ENSO conditions could help researchers anticipate changes in marine productivity and inform ecosystem monitoring during El Niño events. Although our conventional hypothesis tests provide evidence of an association between ENSO and coastal upwelling, potential temporal autocorrelation and unequal residual variance introduce uncertainty into our statistical inference.</span>
 <span id="cb18-340"><a href="#cb18-340" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-341"><a href="#cb18-341" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>NOAA Fisheries. (2024, March 11). California Current ecosystem shows resilience to strong El Niño. https://www.fisheries.noaa.gov/feature-story/california-current-ecosystem-shows-resilience-strong-el-nino</span>
-<span id="cb18-342"><a href="#cb18-342" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-343"><a href="#cb18-343" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Quan, J. (2021, March 22). What is coastal upwelling and why is it important? Coastal and Marine Sciences Institute, University of California, Davis. https://marinescience.ucdavis.edu/blog/upwelling</span>
+<span id="cb18-341"><a href="#cb18-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-342"><a href="#cb18-342" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations and future steps:</span></span>
+<span id="cb18-343"><a href="#cb18-343" aria-hidden="true" tabindex="-1"></a>Throughout analysis we encountered several limitations in regards to our data and technique. Even though the monthly observations were aggregated into annual spring averages, residual autocorrelation suggests that temporal dependence is still present especially in Southern California. Additionally, greater residual variability in Northern California suggests potential heteroscedasticity, which may affect the accuracy of conventional standard errors. Because our standard errors may be underestimated, narrower confidence intervals may be a consequence of this leading to the statistical significance of the relationship between ENSO and coastal upwelling to be exaggerated. Another limitation is the geographical and seasonal coverage of our statistical models. By focusing on two specific latitudes during spring, our analysis may not fully encapsulate the variability of coastal upwelling across the entire California coastline or throughout the year.</span>
 <span id="cb18-344"><a href="#cb18-344" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-345"><a href="#cb18-345" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G., Edwards, C. A., Hazen, E. L., &amp; Bograd, S. J. (2018). Coastal upwelling revisited: Ekman, Bakun, and improved upwelling indices for the U.S. West Coast. Journal of Geophysical Research: Oceans, 123(10), 7332–7350. https://doi.org/10.1029/2018JC014187 </span>
+<span id="cb18-345"><a href="#cb18-345" aria-hidden="true" tabindex="-1"></a>For future steps, incorporating lagged ONI values could also help determine whether coastal upwelling responds to ENSO conditions from previous months or years. Additional environmental variables such as wind stress, thermocline depth, and subsurface nitrate concentrations could provide a more comprehensive understanding of the physical and biological processes connecting ENSO to coastal upwelling. Improving our understanding of the relationship of these processes and how they affect our coastal oceans contribute to allow more efficient and accurate predictions in regards to productivity through ecosystem responses during ENSO events. </span>
+<span id="cb18-346"><a href="#cb18-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-347"><a href="#cb18-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-348"><a href="#cb18-348" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data Citations:</span></span>
+<span id="cb18-349"><a href="#cb18-349" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Chavez, F. P., Pennington, J. T., Castro, C. G., Ryan, J. P., Michisaki, R. P., Schlining, B., Walz, P., Buck, K. R., McFadyen, A., &amp; Collins, C. A. (2002). Biological and chemical consequences of the 1997–1998 El Niño in central California waters. Progress in Oceanography, 54(1–4), 205–232. https://doi.org/10.1016/S0079-6611(02)00050-2</span>
+<span id="cb18-350"><a href="#cb18-350" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-351"><a href="#cb18-351" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G. (n.d.). Upwelling indices for the U.S. West Coast. Retrieved December 10, 2026, from https://mjacox.com/upwelling-indices/</span>
+<span id="cb18-352"><a href="#cb18-352" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-353"><a href="#cb18-353" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G., Fiechter, J., Moore, A. M., &amp; Edwards, C. A. (2015). ENSO and the California Current coastal upwelling response. Journal of Geophysical Research: Oceans, 120(3), 1691–1702. https://doi.org/10.1002/2014JC010650</span>
+<span id="cb18-354"><a href="#cb18-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-355"><a href="#cb18-355" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>NOAA Climate Prediction Center. (n.d.). Cold &amp; warm episodes by season (ERSSTv6): Oceanic Niño Index (ONI). National Weather Service. Retrieved December 10, 2026, from https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/index.php</span>
+<span id="cb18-356"><a href="#cb18-356" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-357"><a href="#cb18-357" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>NOAA Fisheries. (2024, March 11). California Current ecosystem shows resilience to strong El Niño. https://www.fisheries.noaa.gov/feature-story/california-current-ecosystem-shows-resilience-strong-el-nino</span>
+<span id="cb18-358"><a href="#cb18-358" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-359"><a href="#cb18-359" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Quan, J. (2021, March 22). What is coastal upwelling and why is it important? Coastal and Marine Sciences Institute, University of California, Davis. https://marinescience.ucdavis.edu/blog/upwelling</span>
+<span id="cb18-360"><a href="#cb18-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-361"><a href="#cb18-361" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G., Edwards, C. A., Hazen, E. L., &amp; Bograd, S. J. (2018). Coastal upwelling revisited: Ekman, Bakun, and improved upwelling indices for the U.S. West Coast. Journal of Geophysical Research: Oceans, 123(10), 7332–7350. https://doi.org/10.1029/2018JC014187 </span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
