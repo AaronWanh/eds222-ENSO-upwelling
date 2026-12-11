@@ -268,6 +268,8 @@ spring_yearly |>
 
 **Table 1:** Lag-one autocorrelation coefficients for CUTI and BEUTI residuals in Northern and Southern California. Both indices exhibit stronger positive temporal autocorrelation in Southern California than in Northern California. BEUTI has the highest autocorrelation in Southern California (0.387), followed by CUTI (0.301). In comparison, Northern California exhibits weaker positive autocorrelation for both CUTI (0.208) and BEUTI (0.115).
 
+There is a stronger positive autocorrelation obersved in Southern California suggesting that our model potentially does not fully capture the temporal variability of upwelling. Years that saw high predicted averages of water/nitrate transport tended to follow up with years that follow a similar trend. This tells us that there are other oceanographic processes beyond ENSO events that affects upwelling. 
+
 ## Statistical Inference 
 
 ```{r}
@@ -298,7 +300,7 @@ These regional differences are important because coastal upwelling supports prim
 
 
 ## Limitations and future steps:
-Throughout analysis we encountered several limitations in regards to our data and technique. Even though the monthly observations were aggregated into annual spring averages, residual autocorrelation suggests that temporal dependence is still present especially in Southern California. Additionally, greater residual variability in Northern California suggests potential heteroscedasticity, which may affect the accuracy of conventional standard errors. Another limitation is the geographical and seasonal coverage of our statistical models. By focusing on two specific latitudes during spring, our analysis may not fully encapsulate the variability of coastal upwelling across the entire California coastline or throughout the year.
+Throughout analysis we encountered several limitations in regards to our data and technique. Even though the monthly observations were aggregated into annual spring averages, residual autocorrelation suggests that temporal dependence is still present especially in Southern California. Additionally, greater residual variability in Northern California suggests potential heteroscedasticity, which may affect the accuracy of conventional standard errors. Because our standard errors may be underestimated, narrower confidence intervals may be a consequence of this leading to the statistical significance of the relationship between ENSO and coastal upwelling to be exaggerated. Another limitation is the geographical and seasonal coverage of our statistical models. By focusing on two specific latitudes during spring, our analysis may not fully encapsulate the variability of coastal upwelling across the entire California coastline or throughout the year.
 
 For future steps, incorporating lagged ONI values could also help determine whether coastal upwelling responds to ENSO conditions from previous months or years. Additional environmental variables such as wind stress, thermocline depth, and subsurface nitrate concentrations could provide a more comprehensive understanding of the physical and biological processes connecting ENSO to coastal upwelling. Improving our understanding of the relationship of these processes and how they affect our coastal oceans contribute to allow more efficient and accurate predictions in regards to productivity through ecosystem responses during ENSO events. 
 
