@@ -136,8 +136,13 @@ upwelling |>
 Figure 1: Monthly BEUTI (left, mmol s⁻¹ m⁻¹) and CUTI (right, m² s⁻¹) vs. ONI for all latitudes from 32–42°N, 1988–2026. Each point is one month at one latitude. Neither index shows a strong linear relationship with ONI when all seasons and latitudes are pooled, but the highest upwelling values occur under neutral and La Niña conditions. During strong El Niño conditions (ONI > 1.5 °C), BEUTI stays mostly below 15.
 
 # Statistical Model:
-To investigate geographical differences in the relationship between ENSO and coastal upwelling, we developed two linear regression models focusing on representative locations in Southern California (33°N) and Northern California (39°N). Spring was selected because it corresponds to the onset of the primary upwelling season along much of the California coast.
+To investigate geographical differences in the relationship between ENSO and coastal upwelling, we developed two linear regression models focusing on representative locations in Southern California (33°N) and Northern California (39°N). Spring was selected because it corresponds to the onset of the primary upwelling season along much of the California coast. 
 
+$$
+Y_i = \beta_0 + \beta_1\,\text{ENSO} + \beta_2\,\text{NorCal} + \beta_3\,(\text{ENSO} \times \text{NorCal}) + \varepsilon\\
+Y_1 = CUTI\\
+Y_2 = BEAUTI
+$$
 ## Hypthosis Test:
 
 ### CUTI
@@ -151,12 +156,6 @@ Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$. ENSO anomalies have no associa
 
 Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.
 
-For our first linear regression model for BEUTI and CUTI, we want to look at one specific season and two seperate locations (latitudes). For this simplistic model, we chose locations in Northern and Southern California and in the spring because California's main upwelling season starts. 
-$$
-Y_i = \beta_0 + \beta_1\,\text{ENSO} + \beta_2\,\text{NorCal} + \beta_3\,(\text{ENSO} \times \text{NorCal}) + \varepsilon\\
-Y_1 = CUTI\\
-Y_2 = BEAUTI
-$$
 
 ```{r}
 socal_lat  <- 33
