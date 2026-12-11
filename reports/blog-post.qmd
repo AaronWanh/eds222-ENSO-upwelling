@@ -143,14 +143,15 @@ Y_i = \beta_0 + \beta_1\,\text{ENSO} + \beta_2\,\text{NorCal} + \beta_3\,(\text{
 Y_1 = CUTI\\
 Y_2 = BEAUTI
 $$
+
 ## Hypthosis Test:
 
-### CUTI
+#### Test 1: CUTI
 Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$ : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.
 
 Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$ : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.
 
-### BEUTI 
+#### Test 1: BEUTI
 
 Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.
 
@@ -175,7 +176,7 @@ spring_yearly <- spring |>
             .groups = "drop")
 ```
 
-### CUTI
+### Regression Model: CUTI
 ```{r}
 region_cuti <- lm(cuti ~ enso_anomaly * region, data = spring_yearly)
 summary(region_cuti)
@@ -191,7 +192,7 @@ ggplot(spring_yearly, aes(x = enso_anomaly, y = cuti, color = region)) +
 ```
 Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years. 
 
-### BEUTI
+### Regression Model: BEUTI
 ```{r}
 region_beuti <- lm(beuti ~ enso_anomaly * region, data = spring_yearly)
 summary(region_beuti)

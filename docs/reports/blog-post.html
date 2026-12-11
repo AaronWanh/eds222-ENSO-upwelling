@@ -128,10 +128,11 @@ window.Quarto = {
   </ul></li>
   <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model">Statistical Model:</a>
   <ul class="collapse">
-  <li><a href="#cuti" id="toc-cuti" class="nav-link" data-scroll-target="#cuti">CUTI</a></li>
-  <li><a href="#beuti" id="toc-beuti" class="nav-link" data-scroll-target="#beuti">BEUTI</a></li>
-  <li><a href="#cuti-1" id="toc-cuti-1" class="nav-link" data-scroll-target="#cuti-1">CUTI</a></li>
-  <li><a href="#beuti-1" id="toc-beuti-1" class="nav-link" data-scroll-target="#beuti-1">BEUTI</a></li>
+  <li><a href="#hypthosis-test" id="toc-hypthosis-test" class="nav-link" data-scroll-target="#hypthosis-test">Hypthosis Test:</a>
+  <ul class="collapse">
+  <li><a href="#regression-model-cuti" id="toc-regression-model-cuti" class="nav-link" data-scroll-target="#regression-model-cuti">Regression Model: CUTI</a></li>
+  <li><a href="#regression-model-beuti" id="toc-regression-model-beuti" class="nav-link" data-scroll-target="#regression-model-beuti">Regression Model: BEUTI</a></li>
+  </ul></li>
   <li><a href="#residual-autocorrelation" id="toc-residual-autocorrelation" class="nav-link" data-scroll-target="#residual-autocorrelation">Residual Autocorrelation</a></li>
   <li><a href="#statistical-inference" id="toc-statistical-inference" class="nav-link" data-scroll-target="#statistical-inference">Statistical Inference</a></li>
   </ul></li>
@@ -343,14 +344,16 @@ window.Quarto = {
 Y_i = \beta_0 + \beta_1\,\text{ENSO} + \beta_2\,\text{NorCal} + \beta_3\,(\text{ENSO} \times \text{NorCal}) + \varepsilon\\
 Y_1 = CUTI\\
 Y_2 = BEAUTI
-\]</span> ## Hypthosis Test:</p>
-<section id="cuti" class="level3">
-<h3 class="anchored" data-anchor-id="cuti">CUTI</h3>
+\]</span></p>
+<section id="hypthosis-test" class="level2">
+<h2 class="anchored" data-anchor-id="hypthosis-test">Hypthosis Test:</h2>
+<section id="test-1-cuti" class="level4">
+<h4 class="anchored" data-anchor-id="test-1-cuti">Test 1: CUTI</h4>
 <p>Null Hypothesis (<span class="math inline">\(H_0\)</span>): <span class="math inline">\(H_0:\beta_1=\beta_3=0\)</span> : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.</p>
 <p>Alternative Hypothesis (<span class="math inline">\(H_A\)</span>): <span class="math inline">\(H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0\)</span> : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.</p>
 </section>
-<section id="beuti" class="level3">
-<h3 class="anchored" data-anchor-id="beuti">BEUTI</h3>
+<section id="test-1-beuti" class="level4">
+<h4 class="anchored" data-anchor-id="test-1-beuti">Test 1: BEUTI</h4>
 <p>Null Hypothesis (<span class="math inline">\(H_0\)</span>): <span class="math inline">\(H_0:\beta_1=\beta_3=0\)</span>. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.</p>
 <p>Alternative Hypothesis (<span class="math inline">\(H_A\)</span>): <span class="math inline">\(H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0\)</span>. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.</p>
 <div class="cell">
@@ -374,8 +377,8 @@ Y_2 = BEAUTI
 </details>
 </div>
 </section>
-<section id="cuti-1" class="level3">
-<h3 class="anchored" data-anchor-id="cuti-1">CUTI</h3>
+<section id="regression-model-cuti" class="level3">
+<h3 class="anchored" data-anchor-id="regression-model-cuti">Regression Model: CUTI</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -424,8 +427,8 @@ F-statistic: 50.18 on 3 and 74 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <p>Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years.</p>
 </section>
-<section id="beuti-1" class="level3">
-<h3 class="anchored" data-anchor-id="beuti-1">BEUTI</h3>
+<section id="regression-model-beuti" class="level3">
+<h3 class="anchored" data-anchor-id="regression-model-beuti">Regression Model: BEUTI</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -473,6 +476,7 @@ F-statistic: 82.74 on 3 and 74 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 <p>Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal.</p>
+</section>
 </section>
 <section id="residual-autocorrelation" class="level2">
 <h2 class="anchored" data-anchor-id="residual-autocorrelation">Residual Autocorrelation</h2>
@@ -1239,179 +1243,180 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <span id="cb18-151"><a href="#cb18-151" aria-hidden="true" tabindex="-1"></a>Y_1 = CUTI<span class="sc">\\</span></span>
 <span id="cb18-152"><a href="#cb18-152" aria-hidden="true" tabindex="-1"></a>Y_2 = BEAUTI</span>
 <span id="cb18-153"><a href="#cb18-153" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb18-154"><a href="#cb18-154" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hypthosis Test:</span></span>
-<span id="cb18-155"><a href="#cb18-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-156"><a href="#cb18-156" aria-hidden="true" tabindex="-1"></a><span class="fu">### CUTI</span></span>
-<span id="cb18-157"><a href="#cb18-157" aria-hidden="true" tabindex="-1"></a>Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$ : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.</span>
-<span id="cb18-158"><a href="#cb18-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-159"><a href="#cb18-159" aria-hidden="true" tabindex="-1"></a>Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$ : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.</span>
-<span id="cb18-160"><a href="#cb18-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-161"><a href="#cb18-161" aria-hidden="true" tabindex="-1"></a><span class="fu">### BEUTI </span></span>
-<span id="cb18-162"><a href="#cb18-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-163"><a href="#cb18-163" aria-hidden="true" tabindex="-1"></a>Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.</span>
-<span id="cb18-164"><a href="#cb18-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-165"><a href="#cb18-165" aria-hidden="true" tabindex="-1"></a>Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.</span>
-<span id="cb18-166"><a href="#cb18-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-154"><a href="#cb18-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-155"><a href="#cb18-155" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hypthosis Test:</span></span>
+<span id="cb18-156"><a href="#cb18-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-157"><a href="#cb18-157" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Test 1: CUTI</span></span>
+<span id="cb18-158"><a href="#cb18-158" aria-hidden="true" tabindex="-1"></a>Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$ : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.</span>
+<span id="cb18-159"><a href="#cb18-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-160"><a href="#cb18-160" aria-hidden="true" tabindex="-1"></a>Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$ : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.</span>
+<span id="cb18-161"><a href="#cb18-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-162"><a href="#cb18-162" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Test 1: BEUTI</span></span>
+<span id="cb18-163"><a href="#cb18-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-164"><a href="#cb18-164" aria-hidden="true" tabindex="-1"></a>Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.</span>
+<span id="cb18-165"><a href="#cb18-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-166"><a href="#cb18-166" aria-hidden="true" tabindex="-1"></a>Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.</span>
 <span id="cb18-167"><a href="#cb18-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-170"><a href="#cb18-170" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-171"><a href="#cb18-171" aria-hidden="true" tabindex="-1"></a>socal_lat  <span class="ot">&lt;-</span> <span class="dv">33</span></span>
-<span id="cb18-172"><a href="#cb18-172" aria-hidden="true" tabindex="-1"></a>norcal_lat <span class="ot">&lt;-</span> <span class="dv">39</span></span>
-<span id="cb18-173"><a href="#cb18-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-174"><a href="#cb18-174" aria-hidden="true" tabindex="-1"></a>spring <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
-<span id="cb18-175"><a href="#cb18-175" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(seasons <span class="sc">==</span> <span class="st">"Spring"</span>, latitude <span class="sc">%in%</span> <span class="fu">c</span>(socal_lat, norcal_lat)) <span class="sc">|&gt;</span></span>
-<span id="cb18-176"><a href="#cb18-176" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">region =</span> <span class="fu">factor</span>(<span class="fu">if_else</span>(latitude <span class="sc">==</span> socal_lat, <span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>),</span>
-<span id="cb18-177"><a href="#cb18-177" aria-hidden="true" tabindex="-1"></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb18-178"><a href="#cb18-178" aria-hidden="true" tabindex="-1"></a>    <span class="fu">drop_na</span>(beuti, cuti, enso_anomaly)</span>
-<span id="cb18-179"><a href="#cb18-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-180"><a href="#cb18-180" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring <span class="sc">|&gt;</span></span>
-<span id="cb18-181"><a href="#cb18-181" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(year, region) <span class="sc">|&gt;</span></span>
-<span id="cb18-182"><a href="#cb18-182" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">beuti =</span> <span class="fu">mean</span>(beuti),</span>
-<span id="cb18-183"><a href="#cb18-183" aria-hidden="true" tabindex="-1"></a>            <span class="at">cuti =</span> <span class="fu">mean</span>(cuti),</span>
-<span id="cb18-184"><a href="#cb18-184" aria-hidden="true" tabindex="-1"></a>            <span class="at">enso_anomaly =</span> <span class="fu">mean</span>(enso_anomaly),</span>
-<span id="cb18-185"><a href="#cb18-185" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb18-186"><a href="#cb18-186" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-187"><a href="#cb18-187" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-188"><a href="#cb18-188" aria-hidden="true" tabindex="-1"></a><span class="fu">### CUTI</span></span>
-<span id="cb18-191"><a href="#cb18-191" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-192"><a href="#cb18-192" aria-hidden="true" tabindex="-1"></a>region_cuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(cuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
-<span id="cb18-193"><a href="#cb18-193" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_cuti)</span>
-<span id="cb18-194"><a href="#cb18-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-195"><a href="#cb18-195" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-196"><a href="#cb18-196" aria-hidden="true" tabindex="-1"></a>During ENSO-neutral conditions, predicted spring CUTI is approximately 0.50 m² s⁻¹ in Southern California and 1.15 m² s⁻¹ in Northern California. For every 1°C increase in ONI, predicted CUTI decreases by approximately 0.03 m² s⁻¹ in Southern California and 0.23 m² s⁻¹ in Northern California. These estimates suggest that physical coastal upwelling at the northern study location is more sensitive to warmer ENSO conditions.</span>
-<span id="cb18-197"><a href="#cb18-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-200"><a href="#cb18-200" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-201"><a href="#cb18-201" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> cuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
-<span id="cb18-202"><a href="#cb18-202" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb18-203"><a href="#cb18-203" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb18-204"><a href="#cb18-204" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring CUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span>
-<span id="cb18-205"><a href="#cb18-205" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-206"><a href="#cb18-206" aria-hidden="true" tabindex="-1"></a>Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years. </span>
-<span id="cb18-207"><a href="#cb18-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-208"><a href="#cb18-208" aria-hidden="true" tabindex="-1"></a><span class="fu">### BEUTI</span></span>
-<span id="cb18-211"><a href="#cb18-211" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-212"><a href="#cb18-212" aria-hidden="true" tabindex="-1"></a>region_beuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(beuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
-<span id="cb18-213"><a href="#cb18-213" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_beuti)</span>
-<span id="cb18-214"><a href="#cb18-214" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-215"><a href="#cb18-215" aria-hidden="true" tabindex="-1"></a>Compared to Southern California, Northern California exhibits a more pronounced negative relationship between ENSO and nitrate transport. During ENSO-neutral conditions, predicted BEUTI in Northern California is approximately 19.2 mmol s⁻¹ m⁻¹ and decreases by approximately 7.2 mmol s⁻¹ m⁻¹ for every 1°C increase in ONI. In contrast, Southern California exhibits a relatively small decline in BEUTI. The difference between the regional slopes suggests that nitrate transport at the northern study location may be more sensitive to ENSO conditions.</span>
-<span id="cb18-216"><a href="#cb18-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-219"><a href="#cb18-219" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-220"><a href="#cb18-220" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> beuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
-<span id="cb18-221"><a href="#cb18-221" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb18-222"><a href="#cb18-222" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb18-223"><a href="#cb18-223" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring BEUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span>
-<span id="cb18-224"><a href="#cb18-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-225"><a href="#cb18-225" aria-hidden="true" tabindex="-1"></a><span class="in">```</span> </span>
-<span id="cb18-226"><a href="#cb18-226" aria-hidden="true" tabindex="-1"></a>Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal.</span>
-<span id="cb18-227"><a href="#cb18-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-228"><a href="#cb18-228" aria-hidden="true" tabindex="-1"></a><span class="fu">## Residual Autocorrelation</span></span>
-<span id="cb18-229"><a href="#cb18-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-232"><a href="#cb18-232" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-233"><a href="#cb18-233" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring_yearly <span class="sc">|&gt;</span></span>
-<span id="cb18-234"><a href="#cb18-234" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb18-235"><a href="#cb18-235" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="fu">residuals</span>(region_cuti),</span>
-<span id="cb18-236"><a href="#cb18-236" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="fu">residuals</span>(region_beuti)</span>
-<span id="cb18-237"><a href="#cb18-237" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-238"><a href="#cb18-238" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
-<span id="cb18-239"><a href="#cb18-239" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(</span>
-<span id="cb18-240"><a href="#cb18-240" aria-hidden="true" tabindex="-1"></a>        <span class="at">cols =</span> <span class="fu">c</span>(cuti_residuals, beuti_residuals),</span>
-<span id="cb18-241"><a href="#cb18-241" aria-hidden="true" tabindex="-1"></a>        <span class="at">names_to =</span> <span class="st">"index"</span>,</span>
-<span id="cb18-242"><a href="#cb18-242" aria-hidden="true" tabindex="-1"></a>        <span class="at">values_to =</span> <span class="st">"residual"</span></span>
-<span id="cb18-243"><a href="#cb18-243" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb18-244"><a href="#cb18-244" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">index =</span> <span class="fu">recode</span>(</span>
-<span id="cb18-245"><a href="#cb18-245" aria-hidden="true" tabindex="-1"></a>        index,</span>
-<span id="cb18-246"><a href="#cb18-246" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="st">"CUTI"</span>,</span>
-<span id="cb18-247"><a href="#cb18-247" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="st">"BEUTI"</span></span>
-<span id="cb18-248"><a href="#cb18-248" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">|&gt;</span></span>
-<span id="cb18-249"><a href="#cb18-249" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> residual)) <span class="sc">+</span></span>
-<span id="cb18-250"><a href="#cb18-250" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb18-251"><a href="#cb18-251" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb18-252"><a href="#cb18-252" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb18-253"><a href="#cb18-253" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(index, region),</span>
-<span id="cb18-254"><a href="#cb18-254" aria-hidden="true" tabindex="-1"></a>               <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb18-255"><a href="#cb18-255" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb18-256"><a href="#cb18-256" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Temporal Distribution of Upwelling Residuals"</span>,</span>
-<span id="cb18-257"><a href="#cb18-257" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Year"</span>,</span>
-<span id="cb18-258"><a href="#cb18-258" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Residual"</span></span>
-<span id="cb18-259"><a href="#cb18-259" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-260"><a href="#cb18-260" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-261"><a href="#cb18-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-262"><a href="#cb18-262" aria-hidden="true" tabindex="-1"></a>Figure 4: Temporal distribution of annual spring CUTI and BEUTI residuals in Southern California (33°N) and Northern California (39°N) from 1988 to 2026. Each point represents the difference between the observed and predicted upwelling values, while the dashed horizontal line represents a residual of zero. In Southern California, both indices exhibit periods of consecutive positive and negative residuals, particularly during the earlier years of the study. Northern California exhibits more frequent fluctuations and greater residual variability for both indices. These patterns suggest potential temporal autocorrelation and unequal residual variance between the two regions.</span>
-<span id="cb18-263"><a href="#cb18-263" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-266"><a href="#cb18-266" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-267"><a href="#cb18-267" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
-<span id="cb18-268"><a href="#cb18-268" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(region, year) <span class="sc">|&gt;</span></span>
-<span id="cb18-269"><a href="#cb18-269" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(region) <span class="sc">|&gt;</span></span>
-<span id="cb18-270"><a href="#cb18-270" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb18-271"><a href="#cb18-271" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_cuti =</span> <span class="fu">lag</span>(cuti_residuals),</span>
-<span id="cb18-272"><a href="#cb18-272" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_beuti =</span> <span class="fu">lag</span>(beuti_residuals),</span>
-<span id="cb18-273"><a href="#cb18-273" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_year =</span> <span class="fu">lag</span>(year)</span>
-<span id="cb18-274"><a href="#cb18-274" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb18-275"><a href="#cb18-275" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">-</span> previous_year <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb18-276"><a href="#cb18-276" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(</span>
-<span id="cb18-277"><a href="#cb18-277" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
-<span id="cb18-278"><a href="#cb18-278" aria-hidden="true" tabindex="-1"></a>            cuti_residuals, previous_cuti,</span>
-<span id="cb18-279"><a href="#cb18-279" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
-<span id="cb18-280"><a href="#cb18-280" aria-hidden="true" tabindex="-1"></a>        ),</span>
-<span id="cb18-281"><a href="#cb18-281" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
-<span id="cb18-282"><a href="#cb18-282" aria-hidden="true" tabindex="-1"></a>            beuti_residuals, previous_beuti,</span>
-<span id="cb18-283"><a href="#cb18-283" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
-<span id="cb18-284"><a href="#cb18-284" aria-hidden="true" tabindex="-1"></a>        ),</span>
-<span id="cb18-285"><a href="#cb18-285" aria-hidden="true" tabindex="-1"></a>        <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb18-286"><a href="#cb18-286" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb18-287"><a href="#cb18-287" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span>
-<span id="cb18-288"><a href="#cb18-288" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-289"><a href="#cb18-289" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-290"><a href="#cb18-290" aria-hidden="true" tabindex="-1"></a>**Table 1:** Lag-one autocorrelation coefficients for CUTI and BEUTI residuals in Northern and Southern California. Both indices exhibit stronger positive temporal autocorrelation in Southern California than in Northern California. BEUTI has the highest autocorrelation in Southern California (0.387), followed by CUTI (0.301). In comparison, Northern California exhibits weaker positive autocorrelation for both CUTI (0.208) and BEUTI (0.115).</span>
-<span id="cb18-291"><a href="#cb18-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-292"><a href="#cb18-292" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistical Inference </span></span>
-<span id="cb18-293"><a href="#cb18-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-296"><a href="#cb18-296" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-297"><a href="#cb18-297" aria-hidden="true" tabindex="-1"></a>region_cuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb18-298"><a href="#cb18-298" aria-hidden="true" tabindex="-1"></a>  cuti <span class="sc">~</span> region,</span>
-<span id="cb18-299"><a href="#cb18-299" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> spring_yearly</span>
-<span id="cb18-300"><a href="#cb18-300" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb18-301"><a href="#cb18-301" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-302"><a href="#cb18-302" aria-hidden="true" tabindex="-1"></a>region_beuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb18-303"><a href="#cb18-303" aria-hidden="true" tabindex="-1"></a>  beuti <span class="sc">~</span> region,</span>
-<span id="cb18-304"><a href="#cb18-304" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> spring_yearly</span>
-<span id="cb18-305"><a href="#cb18-305" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb18-306"><a href="#cb18-306" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-307"><a href="#cb18-307" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_cuti_null, region_cuti)</span>
-<span id="cb18-308"><a href="#cb18-308" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_beuti_null, region_beuti)</span>
-<span id="cb18-309"><a href="#cb18-309" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-310"><a href="#cb18-310" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-311"><a href="#cb18-311" aria-hidden="true" tabindex="-1"></a>To evaluate whether ENSO anomalies improve our ability to explain coastal upwelling, we conducted partial F-tests comparing models with and without ENSO and its interaction with region. Both CUTI (p = 0.0033) and BEUTI (p &lt; 0.001) exhibited statistically significant associations with ENSO under conventional linear regression assumptions.</span>
-<span id="cb18-312"><a href="#cb18-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-313"><a href="#cb18-313" aria-hidden="true" tabindex="-1"></a>These findings suggest that ENSO anomalies are associated with both physical coastal upwelling and nitrate transport during spring in at least one of the two study locations in different parts of California. However, the potential temporal autocorrelation and unequal residual variance identified in our model diagnostics may affect the reliability of these hypothesis tests. </span>
-<span id="cb18-314"><a href="#cb18-314" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-315"><a href="#cb18-315" aria-hidden="true" tabindex="-1"></a><span class="fu"># Conclusions:</span></span>
-<span id="cb18-316"><a href="#cb18-316" aria-hidden="true" tabindex="-1"></a>Our analysis suggests that the relationship between ENSO and spring coastal upwelling differs between Northern and Southern California. In Northern California, both physical water transport and nitrate transport demonstrated a stronger negative relationships with ENSO anomalies than in Southern California. A 1°C increase in ONI was associated with an estimated decrease in nitrate transport of approximately 7.2 mmol s⁻¹ m⁻¹ in Northern California, while Southern California exhibited a relatively small decline.</span>
-<span id="cb18-317"><a href="#cb18-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-318"><a href="#cb18-318" aria-hidden="true" tabindex="-1"></a>The substantial decline in nitrate transport suggests that changes in the volume of upwelled water may not be the only contributing factor to the volume of nitrate transport associated with ENSO. Other oceanographic processes, such as changes in thermocline depth and subsurface nutrient concentrations, may also influence the availability of nutrients transported into surface waters.</span>
-<span id="cb18-319"><a href="#cb18-319" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-320"><a href="#cb18-320" aria-hidden="true" tabindex="-1"></a>These regional differences are important because coastal upwelling supports primary productivity and marine ecosystems along the California Current. Understanding which locations may be more sensitive to ENSO conditions could help researchers anticipate changes in marine productivity and inform ecosystem monitoring during El Niño events. Although our conventional hypothesis tests provide evidence of an association between ENSO and coastal upwelling, potential temporal autocorrelation and unequal residual variance introduce uncertainty into our statistical inference.</span>
-<span id="cb18-321"><a href="#cb18-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-168"><a href="#cb18-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-171"><a href="#cb18-171" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-172"><a href="#cb18-172" aria-hidden="true" tabindex="-1"></a>socal_lat  <span class="ot">&lt;-</span> <span class="dv">33</span></span>
+<span id="cb18-173"><a href="#cb18-173" aria-hidden="true" tabindex="-1"></a>norcal_lat <span class="ot">&lt;-</span> <span class="dv">39</span></span>
+<span id="cb18-174"><a href="#cb18-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-175"><a href="#cb18-175" aria-hidden="true" tabindex="-1"></a>spring <span class="ot">&lt;-</span> upwelling <span class="sc">|&gt;</span></span>
+<span id="cb18-176"><a href="#cb18-176" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(seasons <span class="sc">==</span> <span class="st">"Spring"</span>, latitude <span class="sc">%in%</span> <span class="fu">c</span>(socal_lat, norcal_lat)) <span class="sc">|&gt;</span></span>
+<span id="cb18-177"><a href="#cb18-177" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">region =</span> <span class="fu">factor</span>(<span class="fu">if_else</span>(latitude <span class="sc">==</span> socal_lat, <span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>),</span>
+<span id="cb18-178"><a href="#cb18-178" aria-hidden="true" tabindex="-1"></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"SoCal"</span>, <span class="st">"NorCal"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb18-179"><a href="#cb18-179" aria-hidden="true" tabindex="-1"></a>    <span class="fu">drop_na</span>(beuti, cuti, enso_anomaly)</span>
+<span id="cb18-180"><a href="#cb18-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-181"><a href="#cb18-181" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring <span class="sc">|&gt;</span></span>
+<span id="cb18-182"><a href="#cb18-182" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(year, region) <span class="sc">|&gt;</span></span>
+<span id="cb18-183"><a href="#cb18-183" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">beuti =</span> <span class="fu">mean</span>(beuti),</span>
+<span id="cb18-184"><a href="#cb18-184" aria-hidden="true" tabindex="-1"></a>            <span class="at">cuti =</span> <span class="fu">mean</span>(cuti),</span>
+<span id="cb18-185"><a href="#cb18-185" aria-hidden="true" tabindex="-1"></a>            <span class="at">enso_anomaly =</span> <span class="fu">mean</span>(enso_anomaly),</span>
+<span id="cb18-186"><a href="#cb18-186" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb18-187"><a href="#cb18-187" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-188"><a href="#cb18-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-189"><a href="#cb18-189" aria-hidden="true" tabindex="-1"></a><span class="fu">### Regression Model: CUTI</span></span>
+<span id="cb18-192"><a href="#cb18-192" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-193"><a href="#cb18-193" aria-hidden="true" tabindex="-1"></a>region_cuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(cuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
+<span id="cb18-194"><a href="#cb18-194" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_cuti)</span>
+<span id="cb18-195"><a href="#cb18-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-196"><a href="#cb18-196" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-197"><a href="#cb18-197" aria-hidden="true" tabindex="-1"></a>During ENSO-neutral conditions, predicted spring CUTI is approximately 0.50 m² s⁻¹ in Southern California and 1.15 m² s⁻¹ in Northern California. For every 1°C increase in ONI, predicted CUTI decreases by approximately 0.03 m² s⁻¹ in Southern California and 0.23 m² s⁻¹ in Northern California. These estimates suggest that physical coastal upwelling at the northern study location is more sensitive to warmer ENSO conditions.</span>
+<span id="cb18-198"><a href="#cb18-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-201"><a href="#cb18-201" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-202"><a href="#cb18-202" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> cuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
+<span id="cb18-203"><a href="#cb18-203" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb18-204"><a href="#cb18-204" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb18-205"><a href="#cb18-205" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring CUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span>
+<span id="cb18-206"><a href="#cb18-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-207"><a href="#cb18-207" aria-hidden="true" tabindex="-1"></a>Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years. </span>
+<span id="cb18-208"><a href="#cb18-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-209"><a href="#cb18-209" aria-hidden="true" tabindex="-1"></a><span class="fu">### Regression Model: BEUTI</span></span>
+<span id="cb18-212"><a href="#cb18-212" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-213"><a href="#cb18-213" aria-hidden="true" tabindex="-1"></a>region_beuti <span class="ot">&lt;-</span> <span class="fu">lm</span>(beuti <span class="sc">~</span> enso_anomaly <span class="sc">*</span> region, <span class="at">data =</span> spring_yearly)</span>
+<span id="cb18-214"><a href="#cb18-214" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(region_beuti)</span>
+<span id="cb18-215"><a href="#cb18-215" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-216"><a href="#cb18-216" aria-hidden="true" tabindex="-1"></a>Compared to Southern California, Northern California exhibits a more pronounced negative relationship between ENSO and nitrate transport. During ENSO-neutral conditions, predicted BEUTI in Northern California is approximately 19.2 mmol s⁻¹ m⁻¹ and decreases by approximately 7.2 mmol s⁻¹ m⁻¹ for every 1°C increase in ONI. In contrast, Southern California exhibits a relatively small decline in BEUTI. The difference between the regional slopes suggests that nitrate transport at the northern study location may be more sensitive to ENSO conditions.</span>
+<span id="cb18-217"><a href="#cb18-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-220"><a href="#cb18-220" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-221"><a href="#cb18-221" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spring_yearly, <span class="fu">aes</span>(<span class="at">x =</span> enso_anomaly, <span class="at">y =</span> beuti, <span class="at">color =</span> region)) <span class="sc">+</span></span>
+<span id="cb18-222"><a href="#cb18-222" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb18-223"><a href="#cb18-223" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb18-224"><a href="#cb18-224" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"ONI (°C)"</span>, <span class="at">y =</span> <span class="st">"Mean Spring BEUTI"</span>, <span class="at">color =</span> <span class="cn">NULL</span>)</span>
+<span id="cb18-225"><a href="#cb18-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-226"><a href="#cb18-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span> </span>
+<span id="cb18-227"><a href="#cb18-227" aria-hidden="true" tabindex="-1"></a>Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal.</span>
+<span id="cb18-228"><a href="#cb18-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-229"><a href="#cb18-229" aria-hidden="true" tabindex="-1"></a><span class="fu">## Residual Autocorrelation</span></span>
+<span id="cb18-230"><a href="#cb18-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-233"><a href="#cb18-233" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-234"><a href="#cb18-234" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="ot">&lt;-</span> spring_yearly <span class="sc">|&gt;</span></span>
+<span id="cb18-235"><a href="#cb18-235" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb18-236"><a href="#cb18-236" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="fu">residuals</span>(region_cuti),</span>
+<span id="cb18-237"><a href="#cb18-237" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="fu">residuals</span>(region_beuti)</span>
+<span id="cb18-238"><a href="#cb18-238" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb18-239"><a href="#cb18-239" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
+<span id="cb18-240"><a href="#cb18-240" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(</span>
+<span id="cb18-241"><a href="#cb18-241" aria-hidden="true" tabindex="-1"></a>        <span class="at">cols =</span> <span class="fu">c</span>(cuti_residuals, beuti_residuals),</span>
+<span id="cb18-242"><a href="#cb18-242" aria-hidden="true" tabindex="-1"></a>        <span class="at">names_to =</span> <span class="st">"index"</span>,</span>
+<span id="cb18-243"><a href="#cb18-243" aria-hidden="true" tabindex="-1"></a>        <span class="at">values_to =</span> <span class="st">"residual"</span></span>
+<span id="cb18-244"><a href="#cb18-244" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb18-245"><a href="#cb18-245" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">index =</span> <span class="fu">recode</span>(</span>
+<span id="cb18-246"><a href="#cb18-246" aria-hidden="true" tabindex="-1"></a>        index,</span>
+<span id="cb18-247"><a href="#cb18-247" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_residuals =</span> <span class="st">"CUTI"</span>,</span>
+<span id="cb18-248"><a href="#cb18-248" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_residuals =</span> <span class="st">"BEUTI"</span></span>
+<span id="cb18-249"><a href="#cb18-249" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">|&gt;</span></span>
+<span id="cb18-250"><a href="#cb18-250" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> residual)) <span class="sc">+</span></span>
+<span id="cb18-251"><a href="#cb18-251" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb18-252"><a href="#cb18-252" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb18-253"><a href="#cb18-253" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb18-254"><a href="#cb18-254" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(index, region),</span>
+<span id="cb18-255"><a href="#cb18-255" aria-hidden="true" tabindex="-1"></a>               <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb18-256"><a href="#cb18-256" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb18-257"><a href="#cb18-257" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Temporal Distribution of Upwelling Residuals"</span>,</span>
+<span id="cb18-258"><a href="#cb18-258" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb18-259"><a href="#cb18-259" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Residual"</span></span>
+<span id="cb18-260"><a href="#cb18-260" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb18-261"><a href="#cb18-261" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-262"><a href="#cb18-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-263"><a href="#cb18-263" aria-hidden="true" tabindex="-1"></a>Figure 4: Temporal distribution of annual spring CUTI and BEUTI residuals in Southern California (33°N) and Northern California (39°N) from 1988 to 2026. Each point represents the difference between the observed and predicted upwelling values, while the dashed horizontal line represents a residual of zero. In Southern California, both indices exhibit periods of consecutive positive and negative residuals, particularly during the earlier years of the study. Northern California exhibits more frequent fluctuations and greater residual variability for both indices. These patterns suggest potential temporal autocorrelation and unequal residual variance between the two regions.</span>
+<span id="cb18-264"><a href="#cb18-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-267"><a href="#cb18-267" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-268"><a href="#cb18-268" aria-hidden="true" tabindex="-1"></a>spring_yearly <span class="sc">|&gt;</span></span>
+<span id="cb18-269"><a href="#cb18-269" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(region, year) <span class="sc">|&gt;</span></span>
+<span id="cb18-270"><a href="#cb18-270" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(region) <span class="sc">|&gt;</span></span>
+<span id="cb18-271"><a href="#cb18-271" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb18-272"><a href="#cb18-272" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_cuti =</span> <span class="fu">lag</span>(cuti_residuals),</span>
+<span id="cb18-273"><a href="#cb18-273" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_beuti =</span> <span class="fu">lag</span>(beuti_residuals),</span>
+<span id="cb18-274"><a href="#cb18-274" aria-hidden="true" tabindex="-1"></a>        <span class="at">previous_year =</span> <span class="fu">lag</span>(year)</span>
+<span id="cb18-275"><a href="#cb18-275" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb18-276"><a href="#cb18-276" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">-</span> previous_year <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-277"><a href="#cb18-277" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(</span>
+<span id="cb18-278"><a href="#cb18-278" aria-hidden="true" tabindex="-1"></a>        <span class="at">cuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
+<span id="cb18-279"><a href="#cb18-279" aria-hidden="true" tabindex="-1"></a>            cuti_residuals, previous_cuti,</span>
+<span id="cb18-280"><a href="#cb18-280" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
+<span id="cb18-281"><a href="#cb18-281" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb18-282"><a href="#cb18-282" aria-hidden="true" tabindex="-1"></a>        <span class="at">beuti_autocorrelation =</span> <span class="fu">cor</span>(</span>
+<span id="cb18-283"><a href="#cb18-283" aria-hidden="true" tabindex="-1"></a>            beuti_residuals, previous_beuti,</span>
+<span id="cb18-284"><a href="#cb18-284" aria-hidden="true" tabindex="-1"></a>            <span class="at">use =</span> <span class="st">"complete.obs"</span></span>
+<span id="cb18-285"><a href="#cb18-285" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb18-286"><a href="#cb18-286" aria-hidden="true" tabindex="-1"></a>        <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb18-287"><a href="#cb18-287" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb18-288"><a href="#cb18-288" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span>
+<span id="cb18-289"><a href="#cb18-289" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-290"><a href="#cb18-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-291"><a href="#cb18-291" aria-hidden="true" tabindex="-1"></a>**Table 1:** Lag-one autocorrelation coefficients for CUTI and BEUTI residuals in Northern and Southern California. Both indices exhibit stronger positive temporal autocorrelation in Southern California than in Northern California. BEUTI has the highest autocorrelation in Southern California (0.387), followed by CUTI (0.301). In comparison, Northern California exhibits weaker positive autocorrelation for both CUTI (0.208) and BEUTI (0.115).</span>
+<span id="cb18-292"><a href="#cb18-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-293"><a href="#cb18-293" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistical Inference </span></span>
+<span id="cb18-294"><a href="#cb18-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-297"><a href="#cb18-297" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-298"><a href="#cb18-298" aria-hidden="true" tabindex="-1"></a>region_cuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb18-299"><a href="#cb18-299" aria-hidden="true" tabindex="-1"></a>  cuti <span class="sc">~</span> region,</span>
+<span id="cb18-300"><a href="#cb18-300" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> spring_yearly</span>
+<span id="cb18-301"><a href="#cb18-301" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-302"><a href="#cb18-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-303"><a href="#cb18-303" aria-hidden="true" tabindex="-1"></a>region_beuti_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb18-304"><a href="#cb18-304" aria-hidden="true" tabindex="-1"></a>  beuti <span class="sc">~</span> region,</span>
+<span id="cb18-305"><a href="#cb18-305" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> spring_yearly</span>
+<span id="cb18-306"><a href="#cb18-306" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-307"><a href="#cb18-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-308"><a href="#cb18-308" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_cuti_null, region_cuti)</span>
+<span id="cb18-309"><a href="#cb18-309" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(region_beuti_null, region_beuti)</span>
+<span id="cb18-310"><a href="#cb18-310" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-311"><a href="#cb18-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-312"><a href="#cb18-312" aria-hidden="true" tabindex="-1"></a>To evaluate whether ENSO anomalies improve our ability to explain coastal upwelling, we conducted partial F-tests comparing models with and without ENSO and its interaction with region. Both CUTI (p = 0.0033) and BEUTI (p &lt; 0.001) exhibited statistically significant associations with ENSO under conventional linear regression assumptions.</span>
+<span id="cb18-313"><a href="#cb18-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-314"><a href="#cb18-314" aria-hidden="true" tabindex="-1"></a>These findings suggest that ENSO anomalies are associated with both physical coastal upwelling and nitrate transport during spring in at least one of the two study locations in different parts of California. However, the potential temporal autocorrelation and unequal residual variance identified in our model diagnostics may affect the reliability of these hypothesis tests. </span>
+<span id="cb18-315"><a href="#cb18-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-316"><a href="#cb18-316" aria-hidden="true" tabindex="-1"></a><span class="fu"># Conclusions:</span></span>
+<span id="cb18-317"><a href="#cb18-317" aria-hidden="true" tabindex="-1"></a>Our analysis suggests that the relationship between ENSO and spring coastal upwelling differs between Northern and Southern California. In Northern California, both physical water transport and nitrate transport demonstrated a stronger negative relationships with ENSO anomalies than in Southern California. A 1°C increase in ONI was associated with an estimated decrease in nitrate transport of approximately 7.2 mmol s⁻¹ m⁻¹ in Northern California, while Southern California exhibited a relatively small decline.</span>
+<span id="cb18-318"><a href="#cb18-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-319"><a href="#cb18-319" aria-hidden="true" tabindex="-1"></a>The substantial decline in nitrate transport suggests that changes in the volume of upwelled water may not be the only contributing factor to the volume of nitrate transport associated with ENSO. Other oceanographic processes, such as changes in thermocline depth and subsurface nutrient concentrations, may also influence the availability of nutrients transported into surface waters.</span>
+<span id="cb18-320"><a href="#cb18-320" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-321"><a href="#cb18-321" aria-hidden="true" tabindex="-1"></a>These regional differences are important because coastal upwelling supports primary productivity and marine ecosystems along the California Current. Understanding which locations may be more sensitive to ENSO conditions could help researchers anticipate changes in marine productivity and inform ecosystem monitoring during El Niño events. Although our conventional hypothesis tests provide evidence of an association between ENSO and coastal upwelling, potential temporal autocorrelation and unequal residual variance introduce uncertainty into our statistical inference.</span>
 <span id="cb18-322"><a href="#cb18-322" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-323"><a href="#cb18-323" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations and future steps:</span></span>
-<span id="cb18-324"><a href="#cb18-324" aria-hidden="true" tabindex="-1"></a>Throughout analysis we encountered several limitations in regards to our data and technique. Even though the monthly observations were aggregated into annual spring averages, residual autocorrelation suggests that temporal dependence is still present especially in Southern California. Additionally, greater residual variability in Northern California suggests potential heteroscedasticity, which may affect the accuracy of conventional standard errors. Another limitation is the geographical and seasonal coverage of our statistical models. By focusing on two specific latitudes during spring, our analysis may not fully encapsulate the variability of coastal upwelling across the entire California coastline or throughout the year.</span>
-<span id="cb18-325"><a href="#cb18-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-326"><a href="#cb18-326" aria-hidden="true" tabindex="-1"></a>For future steps, incorporating lagged ONI values could also help determine whether coastal upwelling responds to ENSO conditions from previous months or years. Additional environmental variables such as wind stress, thermocline depth, and subsurface nitrate concentrations could provide a more comprehensive understanding of the physical and biological processes connecting ENSO to coastal upwelling. Improving our understanding of the relationship of these processes and how they affect our coastal oceans contribute to allow more efficient and accurate predictions in regards to productivity through ecosystem responses during ENSO events. </span>
-<span id="cb18-327"><a href="#cb18-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-323"><a href="#cb18-323" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-324"><a href="#cb18-324" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations and future steps:</span></span>
+<span id="cb18-325"><a href="#cb18-325" aria-hidden="true" tabindex="-1"></a>Throughout analysis we encountered several limitations in regards to our data and technique. Even though the monthly observations were aggregated into annual spring averages, residual autocorrelation suggests that temporal dependence is still present especially in Southern California. Additionally, greater residual variability in Northern California suggests potential heteroscedasticity, which may affect the accuracy of conventional standard errors. Another limitation is the geographical and seasonal coverage of our statistical models. By focusing on two specific latitudes during spring, our analysis may not fully encapsulate the variability of coastal upwelling across the entire California coastline or throughout the year.</span>
+<span id="cb18-326"><a href="#cb18-326" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-327"><a href="#cb18-327" aria-hidden="true" tabindex="-1"></a>For future steps, incorporating lagged ONI values could also help determine whether coastal upwelling responds to ENSO conditions from previous months or years. Additional environmental variables such as wind stress, thermocline depth, and subsurface nitrate concentrations could provide a more comprehensive understanding of the physical and biological processes connecting ENSO to coastal upwelling. Improving our understanding of the relationship of these processes and how they affect our coastal oceans contribute to allow more efficient and accurate predictions in regards to productivity through ecosystem responses during ENSO events. </span>
 <span id="cb18-328"><a href="#cb18-328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-329"><a href="#cb18-329" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data Citations:</span></span>
-<span id="cb18-330"><a href="#cb18-330" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Chavez, F. P., Pennington, J. T., Castro, C. G., Ryan, J. P., Michisaki, R. P., Schlining, B., Walz, P., Buck, K. R., McFadyen, A., &amp; Collins, C. A. (2002). Biological and chemical consequences of the 1997–1998 El Niño in central California waters. Progress in Oceanography, 54(1–4), 205–232. https://doi.org/10.1016/S0079-6611(02)00050-2</span>
-<span id="cb18-331"><a href="#cb18-331" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-332"><a href="#cb18-332" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G. (n.d.). Upwelling indices for the U.S. West Coast. Retrieved December 10, 2026, from https://mjacox.com/upwelling-indices/</span>
-<span id="cb18-333"><a href="#cb18-333" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-334"><a href="#cb18-334" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G., Fiechter, J., Moore, A. M., &amp; Edwards, C. A. (2015). ENSO and the California Current coastal upwelling response. Journal of Geophysical Research: Oceans, 120(3), 1691–1702. https://doi.org/10.1002/2014JC010650</span>
-<span id="cb18-335"><a href="#cb18-335" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-336"><a href="#cb18-336" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>NOAA Climate Prediction Center. (n.d.). Cold &amp; warm episodes by season (ERSSTv6): Oceanic Niño Index (ONI). National Weather Service. Retrieved December 10, 2026, from https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/index.php</span>
-<span id="cb18-337"><a href="#cb18-337" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-338"><a href="#cb18-338" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>NOAA Fisheries. (2024, March 11). California Current ecosystem shows resilience to strong El Niño. https://www.fisheries.noaa.gov/feature-story/california-current-ecosystem-shows-resilience-strong-el-nino</span>
-<span id="cb18-339"><a href="#cb18-339" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-340"><a href="#cb18-340" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Quan, J. (2021, March 22). What is coastal upwelling and why is it important? Coastal and Marine Sciences Institute, University of California, Davis. https://marinescience.ucdavis.edu/blog/upwelling</span>
-<span id="cb18-341"><a href="#cb18-341" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-342"><a href="#cb18-342" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G., Edwards, C. A., Hazen, E. L., &amp; Bograd, S. J. (2018). Coastal upwelling revisited: Ekman, Bakun, and improved upwelling indices for the U.S. West Coast. Journal of Geophysical Research: Oceans, 123(10), 7332–7350. https://doi.org/10.1029/2018JC014187 </span>
+<span id="cb18-329"><a href="#cb18-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-330"><a href="#cb18-330" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data Citations:</span></span>
+<span id="cb18-331"><a href="#cb18-331" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Chavez, F. P., Pennington, J. T., Castro, C. G., Ryan, J. P., Michisaki, R. P., Schlining, B., Walz, P., Buck, K. R., McFadyen, A., &amp; Collins, C. A. (2002). Biological and chemical consequences of the 1997–1998 El Niño in central California waters. Progress in Oceanography, 54(1–4), 205–232. https://doi.org/10.1016/S0079-6611(02)00050-2</span>
+<span id="cb18-332"><a href="#cb18-332" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-333"><a href="#cb18-333" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G. (n.d.). Upwelling indices for the U.S. West Coast. Retrieved December 10, 2026, from https://mjacox.com/upwelling-indices/</span>
+<span id="cb18-334"><a href="#cb18-334" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-335"><a href="#cb18-335" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G., Fiechter, J., Moore, A. M., &amp; Edwards, C. A. (2015). ENSO and the California Current coastal upwelling response. Journal of Geophysical Research: Oceans, 120(3), 1691–1702. https://doi.org/10.1002/2014JC010650</span>
+<span id="cb18-336"><a href="#cb18-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-337"><a href="#cb18-337" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>NOAA Climate Prediction Center. (n.d.). Cold &amp; warm episodes by season (ERSSTv6): Oceanic Niño Index (ONI). National Weather Service. Retrieved December 10, 2026, from https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/index.php</span>
+<span id="cb18-338"><a href="#cb18-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-339"><a href="#cb18-339" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>NOAA Fisheries. (2024, March 11). California Current ecosystem shows resilience to strong El Niño. https://www.fisheries.noaa.gov/feature-story/california-current-ecosystem-shows-resilience-strong-el-nino</span>
+<span id="cb18-340"><a href="#cb18-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-341"><a href="#cb18-341" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Quan, J. (2021, March 22). What is coastal upwelling and why is it important? Coastal and Marine Sciences Institute, University of California, Davis. https://marinescience.ucdavis.edu/blog/upwelling</span>
+<span id="cb18-342"><a href="#cb18-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-343"><a href="#cb18-343" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Jacox, M. G., Edwards, C. A., Hazen, E. L., &amp; Bograd, S. J. (2018). Coastal upwelling revisited: Ekman, Bakun, and improved upwelling indices for the U.S. West Coast. Journal of Geophysical Research: Oceans, 123(10), 7332–7350. https://doi.org/10.1029/2018JC014187 </span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
