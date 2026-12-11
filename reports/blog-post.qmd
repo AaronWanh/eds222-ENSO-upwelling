@@ -224,7 +224,8 @@ ggplot(spring_yearly, aes(x = enso_anomaly, y = beuti, color = region)) +
 ``` 
 Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal. The wider confidence interval on the Northern California line reflects greater uncertainty in the estimated mean BEUTI values while the narrower confidence interval in Southern California shows more precise estimates of nutrient transport across different ENSO conditions.
 
-## Residual Autocorrelation
+## Residual Autocorrelation:
+To determine whether our regression models exhibit temporal autocorrelation, we examined the residuals of CUTI and BEUTI across Northern and Southern California. Plotting the residuals over time and calculating their lag 1 (one year) autocorrelation coefficients allows us to assess whether the differences between observed and predicted values in consecutive years are related.
 
 ```{r}
 # extract residuals from regression models 
@@ -290,7 +291,8 @@ spring_yearly |>
 
 There is a stronger positive autocorrelation obersved in Southern California suggesting that our model potentially does not fully capture the temporal variability of upwelling. Years that saw high predicted averages of water/nitrate transport tended to follow up with years that follow a similar trend. This tells us that there are other oceanographic processes beyond ENSO events that affects upwelling. 
 
-## Statistical Inference 
+## Statistical Inference:
+Conducting partial F-test will allow us to confirm if ENSO significantly contributes to explaining variations in coastal upwelling. We reduced the models to establish a baseline for comparison so that we could determine whether including ENSO significantly improves our ability to explain coastal upwelling.
 
 ```{r}
 # simplified regression model 
