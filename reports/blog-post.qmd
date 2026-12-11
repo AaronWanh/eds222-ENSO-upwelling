@@ -49,17 +49,20 @@ Since CUTI, BEUTI, and ONI are provided in separate datasets, we combined them i
 Since all the data are in separate datasets, we need to combine them all together. We change the 3 month series estimates into seasons and filter the ONI index values into years between 1988 to 2026. 
 
 ```{r}
+# load packages 
 library(tidyverse)
 library(geosphere)
 set.seed(222)
 theme_set(theme_bw())
 
+# load data
 url <- "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
 
 oni <- read_table(url, show_col_types = FALSE)
 cuti <- read_csv("project-data/CUTI_monthly.csv")
 beuti <- read_csv("project-data/BEUTI_monthly.csv")
 
+# filter datasets to combine them all together
 cuti <- cuti |> 
     pivot_longer(col = -c(year, month),
                 names_to = 'latitude',
@@ -82,6 +85,7 @@ upwelling <- left_join(cuti, beuti, by = c('year', 'month', 'latitude'))
 ```
 
 ```{r}
+# dictionary list for months
 month_renaming = c(
     'DJF' = 1.00,
     'JFM' = 2.00,
@@ -97,6 +101,7 @@ month_renaming = c(
     'NDJ' = 12.00
 )
 
+# convert three month rolling averages into one month and filter between 1988 and 2026
 oni_filtered <- oni |> 
     mutate(month = month_renaming[SEAS]) |> 
     rename(
@@ -110,6 +115,7 @@ oni_filtered <- oni |>
 ```
 
 ```{r}
+# convert months into seasons
 upwelling <- left_join(upwelling, oni_filtered, by = c('year', 'month'))
 season_by_month <- c(
     "Winter", "Winter", "Spring",   # Jan, Feb, Mar
@@ -118,6 +124,7 @@ season_by_month <- c(
     "Fall",   "Fall",   "Winter"    # Oct, Nov, Dec
 )
 
+# offset California's latitude range to 0 to 10°N
 upwelling <- upwelling |>
     mutate(seasons = season_by_month[month]) |> 
     mutate(lat_c = latitude - 32)
@@ -125,6 +132,7 @@ upwelling <- upwelling |>
 ```
 
 ```{r}
+# visualize the BEUTI and CUTI values based on ENSO anomaly values  
 upwelling |> 
     pivot_longer(c(cuti, beuti), names_to = "index") |>
     ggplot(aes(enso_anomaly, value)) +
@@ -147,27 +155,31 @@ $$
 ## Hypthosis Test:
 
 #### Test 1: CUTI
-Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$ : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.
+Null Hypothesis: $H_0:\beta_1=\beta_3=0$ : ENSO anomalies have no association with physical coastal upwelling (CUTI) in either Northern or Southern California during the spring.
 
-Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$ : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.
+Alternative Hypothesis: $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$ : ENSO anomalies are associated with physical coastal upwelling (CUTI) in at least one of the two locations during the spring.
 
 #### Test 1: BEUTI
 
-Null Hypothesis ($H_0$): $H_0:\beta_1=\beta_3=0$. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.
+Null Hypothesis: $H_0:\beta_1=\beta_3=0$. ENSO anomalies have no association with vertical nitrate transport (BEUTI) in either Northern or Southern California during the spring.
 
-Alternative Hypothesis ($H_A$): $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.
+Alternative Hypothesis: $H_A:\beta_1\quad\text{or}\quad\beta_3\neq 0$. ENSO anomalies are associated with vertical nitrate transport (BEUTI) in at least one of the two locations during the spring.
 
 
 ```{r}
+# latitudes for Southern and Northern California
+
 socal_lat  <- 33
 norcal_lat <- 39
 
+# filter dataset to only spring seasons and set region to SoCal and NorCal
 spring <- upwelling |>
     filter(seasons == "Spring", latitude %in% c(socal_lat, norcal_lat)) |>
     mutate(region = factor(if_else(latitude == socal_lat, "SoCal", "NorCal"),
                          levels = c("SoCal", "NorCal"))) |>
     drop_na(beuti, cuti, enso_anomaly)
 
+# calculate annual spring averages in both NorCal and SoCal
 spring_yearly <- spring |>
     group_by(year, region) |>
     summarize(beuti = mean(beuti),
@@ -178,56 +190,63 @@ spring_yearly <- spring |>
 
 ### Regression Model: CUTI
 ```{r}
+# linear regression model for CUTI
 region_cuti <- lm(cuti ~ enso_anomaly * region, data = spring_yearly)
 summary(region_cuti)
 
 ```
-During ENSO-neutral conditions, predicted spring CUTI is approximately 0.50 m² s⁻¹ in Southern California and 1.15 m² s⁻¹ in Northern California. For every 1°C increase in ONI, predicted CUTI decreases by approximately 0.03 m² s⁻¹ in Southern California and 0.23 m² s⁻¹ in Northern California. These estimates suggest that physical coastal upwelling at the northern study location is more sensitive to warmer ENSO conditions.
+During ENSO-neutral conditions, predicted spring CUTI is approximately 0.50 m² s⁻¹ in Southern California and 1.15 m² s⁻¹ in Northern California. For every 1°C increase in ONI, predicted CUTI decreases by approximately 0.03 m² s⁻¹ in Southern California and 0.23 m² s⁻¹ in Northern California. These estimates suggest that physical coastal upwelling at the northern study location is more sensitive to warmer ENSO conditions. 
 
 ```{r}
+# visualize the relationship between ENSO and mean CUTI during spring season in NorCal and SoCal
 ggplot(spring_yearly, aes(x = enso_anomaly, y = cuti, color = region)) +
   geom_point() +
-  geom_smooth(method = "lm", se = TRUE) +
+  geom_smooth(method = "lm", se = TRUE) +       # add 95% confidence interval for both lines
   labs(x = "ONI (°C)", y = "Mean Spring CUTI", color = NULL)
 ```
-Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years. 
+Figure 2: In our second figure, we can see that the data points are more scattered for NorCal compared to SoCal. Some low CUTI values corresponds to La Niña years and neutral years disrupting the trend from the BEUTI graph where we most of the low BEUTI levels primarily corresponded with El Niño years. The wider confidence interval on the Northern California line compared to Southernn California indicates greater uncertainty in the estimated relationship between ENSO and physical coastal upwelling.
 
 ### Regression Model: BEUTI
 ```{r}
+# linear regression model for BEUTI
 region_beuti <- lm(beuti ~ enso_anomaly * region, data = spring_yearly)
 summary(region_beuti)
 ```
 Compared to Southern California, Northern California exhibits a more pronounced negative relationship between ENSO and nitrate transport. During ENSO-neutral conditions, predicted BEUTI in Northern California is approximately 19.2 mmol s⁻¹ m⁻¹ and decreases by approximately 7.2 mmol s⁻¹ m⁻¹ for every 1°C increase in ONI. In contrast, Southern California exhibits a relatively small decline in BEUTI. The difference between the regional slopes suggests that nitrate transport at the northern study location may be more sensitive to ENSO conditions.
 
 ```{r}
+# visualize the relationship between ENSO and mean BEUTI during spring season in NorCal and SoCal
 ggplot(spring_yearly, aes(x = enso_anomaly, y = beuti, color = region)) +
     geom_point() +
-    geom_smooth(method = "lm", se = TRUE) +
+    geom_smooth(method = "lm", se = TRUE) +    # add 95% confidence interval for each line
     labs(x = "ONI (°C)", y = "Mean Spring BEUTI", color = NULL)
 
 ``` 
-Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal.
+Figure 3: From our figure, we can see that during La Niña the BEUTI values were relatively high in NorCal indicating strong upwelling activities. In constrast during El Niño, the BEUTI values decreased a significant amount. However the BEUTI values remained somewhat constant in SoCal only having a slightly negative slope showing that El Niño in NorCal decreases BEUTI more than SoCal. The wider confidence interval on the Northern California line reflects greater uncertainty in the estimated mean BEUTI values while the narrower confidence interval in Southern California shows more precise estimates of nutrient transport across different ENSO conditions.
 
 ## Residual Autocorrelation
 
 ```{r}
+# extract residuals from regression models 
 spring_yearly <- spring_yearly |>
     mutate(
         cuti_residuals = residuals(region_cuti),
         beuti_residuals = residuals(region_beuti)
     )
+
+# reshape dataset 
 spring_yearly |>
     pivot_longer(
         cols = c(cuti_residuals, beuti_residuals),
         names_to = "index",
         values_to = "residual"
     ) |>
-    mutate(index = recode(
+    mutate(index = recode(     # rename indices 
         index,
         cuti_residuals = "CUTI",
         beuti_residuals = "BEUTI"
     )) |>
-    ggplot(aes(x = year, y = residual)) +
+    ggplot(aes(x = year, y = residual)) +       # visualize residuals over time to identify temporal autocorrelation
     geom_hline(yintercept = 0, linetype = "dashed") +
     geom_line() +
     geom_point() +
@@ -243,16 +262,17 @@ spring_yearly |>
 Figure 4: Temporal distribution of annual spring CUTI and BEUTI residuals in Southern California (33°N) and Northern California (39°N) from 1988 to 2026. Each point represents the difference between the observed and predicted upwelling values, while the dashed horizontal line represents a residual of zero. In Southern California, both indices exhibit periods of consecutive positive and negative residuals, particularly during the earlier years of the study. Northern California exhibits more frequent fluctuations and greater residual variability for both indices. These patterns suggest potential temporal autocorrelation and unequal residual variance between the two regions.
 
 ```{r}
+# calculate one year lag for temporal autocorrelation 
 spring_yearly |>
     arrange(region, year) |>
     group_by(region) |>
-    mutate(
+    mutate(                 # obtain residuals and the year from previous observation
         previous_cuti = lag(cuti_residuals),
         previous_beuti = lag(beuti_residuals),
         previous_year = lag(year)
     ) |>
-    filter(year - previous_year == 1) |>
-    summarize(
+    filter(year - previous_year == 1) |>     # keep only observations that are exactly one year apart 
+    summarize(              # calculate correlations between current and previous residuals
         cuti_autocorrelation = cor(
             cuti_residuals, previous_cuti,
             use = "complete.obs"
@@ -273,16 +293,12 @@ There is a stronger positive autocorrelation obersved in Southern California sug
 ## Statistical Inference 
 
 ```{r}
-region_cuti_null <- lm(
-  cuti ~ region,
-  data = spring_yearly
-)
+# simplified regression model 
+region_cuti_null <- lm(cuti ~ region, data = spring_yearly)
 
-region_beuti_null <- lm(
-  beuti ~ region,
-  data = spring_yearly
-)
+region_beuti_null <- lm(beuti ~ region, data = spring_yearly)
 
+# perform F-test to determine if ENSO and region by themselves improves model fit
 anova(region_cuti_null, region_cuti)
 anova(region_beuti_null, region_beuti)
 ```
